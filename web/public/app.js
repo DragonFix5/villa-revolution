@@ -21,10 +21,14 @@
     selCheckOut: null,
     activeTimer: null,
     isAndroidClient: new URLSearchParams(window.location.search).get('client') === 'android',
+    isEmbeddedWeb: new URLSearchParams(window.location.search).get('embed') === 'web',
   };
 
   if (STATE.isAndroidClient) {
     document.body.classList.add('client-android');
+  }
+  if (STATE.isEmbeddedWeb) {
+    document.body.classList.add('embed-web');
   }
 
   // ---------------------------------------------------------------------------
@@ -205,11 +209,15 @@
   }
 
   function navigate(path) {
-    const suffix = STATE.isAndroidClient && !path.includes('client=android')
-      ? (path.includes('?') ? '&client=android' : '?client=android')
-      : '';
-    if (window.location.pathname + window.location.search !== path + suffix) {
-      window.history.pushState({}, '', path + suffix);
+    let target = path;
+    if (STATE.isAndroidClient && !target.includes('client=android')) {
+      target += target.includes('?') ? '&client=android' : '?client=android';
+    }
+    if (STATE.isEmbeddedWeb && !target.includes('embed=web')) {
+      target += target.includes('?') ? '&embed=web' : '?embed=web';
+    }
+    if (window.location.pathname + window.location.search !== target) {
+      window.history.pushState({}, '', target);
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
     route();
@@ -2204,8 +2212,8 @@
               ${phoneTabs.map((t) => {
                 const act = (t.path === STATE.demoPhonePath) || (t.id === 'home' && (STATE.demoPhonePath.startsWith('/v/') || STATE.demoPhonePath.startsWith('/villa/')));
                 return `
-                  <button type="button" class="vr-phone-tab ${act ? 'active' : ''}" data-phone-nav="${t.path}">
-                    ${ic(t.icon, act ? 'brand' : 'dark', 'ic-sm')}
+                  <button type="button" class="vr-phone-tab ${act ? 'active' : ''}" data-phone-nav="${t.path}" data-tab-icon="${t.icon}">
+                    ${ic(t.icon, act ? 'forest' : 'muted', 'ic-sm')}
                     <span>${t.label}</span>
                   </button>
                 `;
@@ -2269,6 +2277,10 @@
       </div>
     `;
 
+    const webSrc = STATE.demoWebPath.includes('?')
+      ? `${STATE.demoWebPath}&embed=web`
+      : `${STATE.demoWebPath}?embed=web`;
+
     const splitWebMarkup = `
       <div class="vr-demo-webframe-shell">
         <div class="vr-demo-webbar">
@@ -2284,7 +2296,7 @@
             <button type="button" class="vr-phone-reload" id="demo-web-reload">Segarkan Web</button>
           </div>
         </div>
-        <iframe class="vr-demo-webiframe" id="demo-web-frame" src="${esc(STATE.demoWebPath)}" title="Portal Web Admin Villa Revolution"></iframe>
+        <iframe class="vr-demo-webiframe" id="demo-web-frame" src="${esc(webSrc)}" title="Portal Web Admin Villa Revolution"></iframe>
       </div>
     `;
 
@@ -2334,7 +2346,17 @@
         }
       }
       root.querySelectorAll('[data-phone-nav]').forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-phone-nav') === targetPath);
+        const navPath = b.getAttribute('data-phone-nav');
+        const isTab = b.classList.contains('vr-phone-tab');
+        const act = isTab
+          ? (navPath === targetPath || (navPath === '/' && (targetPath.startsWith('/v/') || targetPath.startsWith('/villa/'))))
+          : (navPath === targetPath);
+        b.classList.toggle('active', act);
+        if (isTab) {
+          const iconName = b.getAttribute('data-tab-icon');
+          const img = b.querySelector('img.ic');
+          if (iconName && img) img.src = `/assets/icons/${iconName}-${act ? 'forest' : 'muted'}.png`;
+        }
       });
     }
 
@@ -2356,7 +2378,17 @@
         const target = b.getAttribute('data-web-nav');
         STATE.demoWebPath = target;
         const wf = document.getElementById('demo-web-frame');
-        if (wf) wf.src = target;
+        if (wf) {
+          try {
+            if (wf.contentWindow && typeof wf.contentWindow.vrNavigate === 'function') {
+              wf.contentWindow.vrNavigate(target);
+            } else {
+              wf.src = target.includes('?') ? `${target}&embed=web` : `${target}?embed=web`;
+            }
+          } catch {
+            wf.src = target.includes('?') ? `${target}&embed=web` : `${target}?embed=web`;
+          }
+        }
         const urlEl = document.getElementById('demo-web-url');
         if (urlEl) urlEl.textContent = `villa.dragonsoof.xyz${target}`;
         root.querySelectorAll('[data-web-nav]').forEach((x) => x.classList.toggle('active', x.getAttribute('data-web-nav') === target));

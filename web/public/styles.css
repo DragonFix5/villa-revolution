@@ -46,8 +46,11 @@ body {
   overflow-x: hidden;
 }
 body.client-android .vr-nav,
-body.client-android .vr-footer { display: none; }
-body.client-android .vr-main { padding-bottom: 24px; }
+body.client-android .vr-footer,
+body.embed-web .vr-nav,
+body.embed-web .vr-footer { display: none; }
+body.client-android .vr-main,
+body.embed-web .vr-main { padding-bottom: 24px; }
 
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -1307,6 +1310,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 
 /* Responsive */
 @media (max-width: 1024px) {
+  .vr-nav-links { display: none; }
   .vr-hero-grid, .vr-detail-layout, .vr-dash-layout, .vr-demo-stage, .vr-demo-stage.split-mode { grid-template-columns: 1fr; }
   .vr-villa-grid, .vr-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vr-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
