@@ -4,106 +4,79 @@
     {
       "code": "C-01",
       "category": "SDM Pengembangan",
-      "item": "Project Manager / Scrum Master (Muhammad Fairuuz Bahii Syah)",
-      "unit": "Orang-Bulan",
+      "item": "Project Manager (Muhammad Fairuuz Bahii Syah)",
+      "unit": "Bulan",
       "qty": 4,
-      "unit_cost": 4500000,
-      "total": 18000000
+      "unit_cost": 8000000,
+      "total": 32000000
     },
     {
       "code": "C-02",
       "category": "SDM Pengembangan",
-      "item": "UI/UX Designer (Jellvin Jomerin)",
-      "unit": "Orang-Bulan",
+      "item": "Frontend Developer (Matthew Aziel Larumunde)",
+      "unit": "Bulan",
       "qty": 4,
-      "unit_cost": 4000000,
-      "total": 16000000
+      "unit_cost": 7000000,
+      "total": 28000000
     },
     {
       "code": "C-03",
       "category": "SDM Pengembangan",
-      "item": "Frontend Developer Web & Android APK (Matthew Aziel Larumunde)",
-      "unit": "Orang-Bulan",
+      "item": "Backend Developer (I Made Anggirah Kesa)",
+      "unit": "Bulan",
       "qty": 4,
-      "unit_cost": 4500000,
-      "total": 18000000
+      "unit_cost": 7000000,
+      "total": 28000000
     },
     {
       "code": "C-04",
       "category": "SDM Pengembangan",
-      "item": "Backend Developer API, DB & Midtrans (I Made Anggirah Kesa)",
-      "unit": "Orang-Bulan",
+      "item": "Quality Assurance (Farras Ghazam Hanel)",
+      "unit": "Bulan",
       "qty": 4,
-      "unit_cost": 4500000,
-      "total": 18000000
+      "unit_cost": 5000000,
+      "total": 20000000
     },
     {
       "code": "C-05",
       "category": "SDM Pengembangan",
-      "item": "Quality Assurance & UAT Engineer (Farras Ghazam Hanel)",
-      "unit": "Orang-Bulan",
+      "item": "UI/UX Designer (Jellvin Jomerin)",
+      "unit": "Bulan",
       "qty": 4,
-      "unit_cost": 3500000,
-      "total": 14000000
+      "unit_cost": 6000000,
+      "total": 24000000
     },
     {
       "code": "C-06",
       "category": "Infrastruktur & Cloud",
-      "item": "Cloud VPS Produksi & Staging + Managed Backup (Masa Dev)",
+      "item": "Server, domain & storage (masa proyek)",
       "unit": "Bulan",
       "qty": 4,
-      "unit_cost": 600000,
-      "total": 2400000
+      "unit_cost": 750000,
+      "total": 3000000
     },
     {
       "code": "C-07",
-      "category": "Infrastruktur & Cloud",
-      "item": "Domain Resmi, SSL Wildcard & Konfigurasi Email Bisnis",
-      "unit": "Paket/Thn",
-      "qty": 1,
-      "unit_cost": 750000,
-      "total": 750000
-    },
-    {
-      "code": "C-08",
-      "category": "Lisensi & Rilis",
-      "item": "Registrasi Google Play Console Developer (Android APK)",
-      "unit": "Sekali Bayar",
-      "qty": 1,
-      "unit_cost": 400000,
-      "total": 400000
-    },
-    {
-      "code": "C-09",
-      "category": "Integrasi & Uji",
-      "item": "Integrasi Midtrans, WhatsApp API Sandbox & Perangkat Uji",
-      "unit": "Paket",
-      "qty": 1,
-      "unit_cost": 2250000,
-      "total": 2250000
-    },
-    {
-      "code": "C-10",
-      "category": "Pilot & Dokumentasi",
-      "item": "Pelatihan Pilot 2 Mitra Villa, Dokumentasi & Materi Rilis",
+      "category": "Layanan Eksternal",
+      "item": "Payment gateway, WA API, email (paket selama proyek)",
       "unit": "Paket",
       "qty": 1,
       "unit_cost": 2000000,
       "total": 2000000
     },
     {
-      "code": "C-11",
+      "code": "C-08",
       "category": "Cadangan Risiko",
-      "item": "Kontingensi Proyek (10% dari Subtotal Biaya Pengembangan)",
+      "item": "Cadangan risiko (10% dari subtotal)",
       "unit": "Paket",
       "qty": 1,
-      "unit_cost": 9180000,
-      "total": 9180000
+      "unit_cost": 13700000,
+      "total": 13700000
     }
   ],
-  "subtotal_capex": 91800000,
-  "contingency_amount": 9180000,
-  "total_capex": 100980000,
+  "subtotal_capex": 137000000,
+  "contingency_amount": 13700000,
+  "total_capex": 150700000,
   "fixed_opex_items": [
     {
       "code": "O-01",
@@ -171,12 +144,12 @@
   "scenarios": {
     "konservatif": {
       "name": "Konservatif",
-      "payback_months": 13.42,
+      "payback_months": 15.77,
       "operational_bep_month": 9,
-      "npv_3y": 605531159,
-      "irr_annual_pct": 222.5,
-      "roi_1y_pct": -26.2,
-      "roi_3y_pct": 750.7,
+      "npv_3y": 555811159,
+      "irr_annual_pct": 152.8,
+      "roi_1y_pct": -50.6,
+      "roi_3y_pct": 470.1,
       "total_revenue_3y": 1348790140,
       "total_net_profit_3y": 859069509,
       "years": [
@@ -188,7 +161,7 @@
           "opex": 134890905,
           "tax": 1052090,
           "net_profit": 74475150,
-          "cum_cashflow": -26504850
+          "cum_cashflow": -76224850
         },
         {
           "year": 2,
@@ -198,7 +171,7 @@
           "opex": 163481222,
           "tax": 2370654,
           "net_profit": 308279128,
-          "cum_cashflow": 281774278
+          "cum_cashflow": 232054278
         },
         {
           "year": 3,
@@ -208,7 +181,7 @@
           "opex": 184604554,
           "tax": 3321206,
           "net_profit": 476315231,
-          "cum_cashflow": 758089509
+          "cum_cashflow": 708369509
         }
       ],
       "monthly": [
@@ -224,7 +197,7 @@
           "total_opex": 9925000,
           "tax_umkm": 23125,
           "net_cashflow": -5323125,
-          "cum_cashflow": -106303125
+          "cum_cashflow": -156023125
         },
         {
           "month": 2,
@@ -238,7 +211,7 @@
           "total_opex": 10000000,
           "tax_umkm": 26500,
           "net_cashflow": -4726500,
-          "cum_cashflow": -111029625
+          "cum_cashflow": -160749625
         },
         {
           "month": 3,
@@ -252,7 +225,7 @@
           "total_opex": 10500000,
           "tax_umkm": 53000,
           "net_cashflow": 47000,
-          "cum_cashflow": -110982625
+          "cum_cashflow": -160702625
         },
         {
           "month": 4,
@@ -266,7 +239,7 @@
           "total_opex": 10650000,
           "tax_umkm": 59750,
           "net_cashflow": 1240250,
-          "cum_cashflow": -109742375
+          "cum_cashflow": -159462375
         },
         {
           "month": 5,
@@ -280,7 +253,7 @@
           "total_opex": 10800000,
           "tax_umkm": 66500,
           "net_cashflow": 2433500,
-          "cum_cashflow": -107308875
+          "cum_cashflow": -157028875
         },
         {
           "month": 6,
@@ -294,7 +267,7 @@
           "total_opex": 10950000,
           "tax_umkm": 73250,
           "net_cashflow": 3626750,
-          "cum_cashflow": -103682125
+          "cum_cashflow": -153402125
         },
         {
           "month": 7,
@@ -308,7 +281,7 @@
           "total_opex": 11510000,
           "tax_umkm": 102450,
           "net_cashflow": 8877550,
-          "cum_cashflow": -94804575
+          "cum_cashflow": -144524575
         },
         {
           "month": 8,
@@ -322,7 +295,7 @@
           "total_opex": 11715800,
           "tax_umkm": 111711,
           "net_cashflow": 10514689,
-          "cum_cashflow": -84289886
+          "cum_cashflow": -134009886
         },
         {
           "month": 9,
@@ -336,7 +309,7 @@
           "total_opex": 11917484,
           "tax_umkm": 120787,
           "net_cashflow": 12119085,
-          "cum_cashflow": -72170801
+          "cum_cashflow": -121890801
         },
         {
           "month": 10,
@@ -350,7 +323,7 @@
           "total_opex": 12115134,
           "tax_umkm": 129681,
           "net_cashflow": 13691394,
-          "cum_cashflow": -58479407
+          "cum_cashflow": -108199407
         },
         {
           "month": 11,
@@ -364,7 +337,7 @@
           "total_opex": 12308832,
           "tax_umkm": 138397,
           "net_cashflow": 15232256,
-          "cum_cashflow": -43247151
+          "cum_cashflow": -92967151
         },
         {
           "month": 12,
@@ -378,7 +351,7 @@
           "total_opex": 12498655,
           "tax_umkm": 146939,
           "net_cashflow": 16742301,
-          "cum_cashflow": -26504850
+          "cum_cashflow": -76224850
         },
         {
           "month": 13,
@@ -392,7 +365,7 @@
           "total_opex": 12684682,
           "tax_umkm": 155311,
           "net_cashflow": 18222144,
-          "cum_cashflow": -8282706
+          "cum_cashflow": -58002706
         },
         {
           "month": 14,
@@ -406,7 +379,7 @@
           "total_opex": 12866988,
           "tax_umkm": 163514,
           "net_cashflow": 19672392,
-          "cum_cashflow": 11389686
+          "cum_cashflow": -38330314
         },
         {
           "month": 15,
@@ -420,7 +393,7 @@
           "total_opex": 13045648,
           "tax_umkm": 171554,
           "net_cashflow": 21093634,
-          "cum_cashflow": 32483320
+          "cum_cashflow": -17236680
         },
         {
           "month": 16,
@@ -434,7 +407,7 @@
           "total_opex": 13220736,
           "tax_umkm": 179433,
           "net_cashflow": 22486451,
-          "cum_cashflow": 54969771
+          "cum_cashflow": 5249771
         },
         {
           "month": 17,
@@ -448,7 +421,7 @@
           "total_opex": 13392321,
           "tax_umkm": 187154,
           "net_cashflow": 23851412,
-          "cum_cashflow": 78821183
+          "cum_cashflow": 29101183
         },
         {
           "month": 18,
@@ -462,7 +435,7 @@
           "total_opex": 13560474,
           "tax_umkm": 194721,
           "net_cashflow": 25189075,
-          "cum_cashflow": 104010258
+          "cum_cashflow": 54290258
         },
         {
           "month": 19,
@@ -476,7 +449,7 @@
           "total_opex": 13725265,
           "tax_umkm": 202137,
           "net_cashflow": 26499982,
-          "cum_cashflow": 130510240
+          "cum_cashflow": 80790240
         },
         {
           "month": 20,
@@ -490,7 +463,7 @@
           "total_opex": 13886760,
           "tax_umkm": 209404,
           "net_cashflow": 27784673,
-          "cum_cashflow": 158294913
+          "cum_cashflow": 108574913
         },
         {
           "month": 21,
@@ -504,7 +477,7 @@
           "total_opex": 14045024,
           "tax_umkm": 216526,
           "net_cashflow": 29043670,
-          "cum_cashflow": 187338583
+          "cum_cashflow": 137618583
         },
         {
           "month": 22,
@@ -518,7 +491,7 @@
           "total_opex": 14200124,
           "tax_umkm": 223506,
           "net_cashflow": 30277485,
-          "cum_cashflow": 217616068
+          "cum_cashflow": 167896068
         },
         {
           "month": 23,
@@ -532,7 +505,7 @@
           "total_opex": 14352121,
           "tax_umkm": 230345,
           "net_cashflow": 31486627,
-          "cum_cashflow": 249102695
+          "cum_cashflow": 199382695
         },
         {
           "month": 24,
@@ -546,7 +519,7 @@
           "total_opex": 14501079,
           "tax_umkm": 237049,
           "net_cashflow": 32671583,
-          "cum_cashflow": 281774278
+          "cum_cashflow": 232054278
         },
         {
           "month": 25,
@@ -560,7 +533,7 @@
           "total_opex": 14647057,
           "tax_umkm": 243618,
           "net_cashflow": 33832842,
-          "cum_cashflow": 315607120
+          "cum_cashflow": 265887120
         },
         {
           "month": 26,
@@ -574,7 +547,7 @@
           "total_opex": 14790116,
           "tax_umkm": 250055,
           "net_cashflow": 34970876,
-          "cum_cashflow": 350577996
+          "cum_cashflow": 300857996
         },
         {
           "month": 27,
@@ -588,7 +561,7 @@
           "total_opex": 14930314,
           "tax_umkm": 256364,
           "net_cashflow": 36086148,
-          "cum_cashflow": 386664144
+          "cum_cashflow": 336944144
         },
         {
           "month": 28,
@@ -602,7 +575,7 @@
           "total_opex": 15067708,
           "tax_umkm": 262547,
           "net_cashflow": 37179114,
-          "cum_cashflow": 423843258
+          "cum_cashflow": 374123258
         },
         {
           "month": 29,
@@ -616,7 +589,7 @@
           "total_opex": 15202354,
           "tax_umkm": 268606,
           "net_cashflow": 38250222,
-          "cum_cashflow": 462093480
+          "cum_cashflow": 412373480
         },
         {
           "month": 30,
@@ -630,7 +603,7 @@
           "total_opex": 15334306,
           "tax_umkm": 274544,
           "net_cashflow": 39299908,
-          "cum_cashflow": 501393388
+          "cum_cashflow": 451673388
         },
         {
           "month": 31,
@@ -644,7 +617,7 @@
           "total_opex": 15463620,
           "tax_umkm": 280363,
           "net_cashflow": 40328600,
-          "cum_cashflow": 541721988
+          "cum_cashflow": 492001988
         },
         {
           "month": 32,
@@ -658,7 +631,7 @@
           "total_opex": 15590348,
           "tax_umkm": 286066,
           "net_cashflow": 41336717,
-          "cum_cashflow": 583058705
+          "cum_cashflow": 533338705
         },
         {
           "month": 33,
@@ -672,7 +645,7 @@
           "total_opex": 15714541,
           "tax_umkm": 291654,
           "net_cashflow": 42324674,
-          "cum_cashflow": 625383379
+          "cum_cashflow": 575663379
         },
         {
           "month": 34,
@@ -686,7 +659,7 @@
           "total_opex": 15836250,
           "tax_umkm": 297131,
           "net_cashflow": 43292870,
-          "cum_cashflow": 668676249
+          "cum_cashflow": 618956249
         },
         {
           "month": 35,
@@ -700,7 +673,7 @@
           "total_opex": 15955525,
           "tax_umkm": 302499,
           "net_cashflow": 44241702,
-          "cum_cashflow": 712917951
+          "cum_cashflow": 663197951
         },
         {
           "month": 36,
@@ -714,18 +687,18 @@
           "total_opex": 16072415,
           "tax_umkm": 307759,
           "net_cashflow": 45171558,
-          "cum_cashflow": 758089509
+          "cum_cashflow": 708369509
         }
       ]
     },
     "moderat": {
       "name": "Moderat (Target Utama)",
-      "payback_months": 9.95,
+      "payback_months": 11.92,
       "operational_bep_month": 7,
-      "npv_3y": 1162930144,
-      "irr_annual_pct": 433.1,
-      "roi_1y_pct": 51.3,
-      "roi_3y_pct": 1416.9,
+      "npv_3y": 1113210144,
+      "irr_annual_pct": 291.5,
+      "roi_1y_pct": 1.4,
+      "roi_3y_pct": 916.4,
       "total_revenue_3y": 2103922095,
       "total_net_profit_3y": 1531766695,
       "years": [
@@ -737,7 +710,7 @@
           "opex": 143637089,
           "tax": 1489667,
           "net_profit": 152807042,
-          "cum_cashflow": 51827042
+          "cum_cashflow": 2107042
         },
         {
           "year": 2,
@@ -747,7 +720,7 @@
           "opex": 190784745,
           "tax": 3695315,
           "net_profit": 544582621,
-          "cum_cashflow": 596409663
+          "cum_cashflow": 546689663
         },
         {
           "year": 3,
@@ -757,7 +730,7 @@
           "opex": 227213956,
           "tax": 5334628,
           "net_profit": 834377032,
-          "cum_cashflow": 1430786695
+          "cum_cashflow": 1381066695
         }
       ],
       "monthly": [
@@ -773,7 +746,7 @@
           "total_opex": 10350000,
           "tax_umkm": 46250,
           "net_cashflow": -1146250,
-          "cum_cashflow": -102126250
+          "cum_cashflow": -151846250
         },
         {
           "month": 2,
@@ -787,7 +760,7 @@
           "total_opex": 10500000,
           "tax_umkm": 53000,
           "net_cashflow": 47000,
-          "cum_cashflow": -102079250
+          "cum_cashflow": -151799250
         },
         {
           "month": 3,
@@ -801,7 +774,7 @@
           "total_opex": 10650000,
           "tax_umkm": 59750,
           "net_cashflow": 1240250,
-          "cum_cashflow": -100839000
+          "cum_cashflow": -150559000
         },
         {
           "month": 4,
@@ -815,7 +788,7 @@
           "total_opex": 11225000,
           "tax_umkm": 89625,
           "net_cashflow": 6610375,
-          "cum_cashflow": -94228625
+          "cum_cashflow": -143948625
         },
         {
           "month": 5,
@@ -829,7 +802,7 @@
           "total_opex": 11450000,
           "tax_umkm": 99750,
           "net_cashflow": 8400250,
-          "cum_cashflow": -85828375
+          "cum_cashflow": -135548375
         },
         {
           "month": 6,
@@ -843,7 +816,7 @@
           "total_opex": 11675000,
           "tax_umkm": 109875,
           "net_cashflow": 10190125,
-          "cum_cashflow": -75638250
+          "cum_cashflow": -125358250
         },
         {
           "month": 7,
@@ -857,7 +830,7 @@
           "total_opex": 12302500,
           "tax_umkm": 142112,
           "net_cashflow": 15977888,
-          "cum_cashflow": -59660362
+          "cum_cashflow": -109380362
         },
         {
           "month": 8,
@@ -871,7 +844,7 @@
           "total_opex": 12574450,
           "tax_umkm": 154350,
           "net_cashflow": 18141250,
-          "cum_cashflow": -41519112
+          "cum_cashflow": -91239112
         },
         {
           "month": 9,
@@ -885,7 +858,7 @@
           "total_opex": 12840961,
           "tax_umkm": 166343,
           "net_cashflow": 20261345,
-          "cum_cashflow": -21257767
+          "cum_cashflow": -70977767
         },
         {
           "month": 10,
@@ -899,7 +872,7 @@
           "total_opex": 13102142,
           "tax_umkm": 178096,
           "net_cashflow": 22339038,
-          "cum_cashflow": 1081271
+          "cum_cashflow": -48638729
         },
         {
           "month": 11,
@@ -913,7 +886,7 @@
           "total_opex": 13358099,
           "tax_umkm": 189614,
           "net_cashflow": 24375177,
-          "cum_cashflow": 25456448
+          "cum_cashflow": -24263552
         },
         {
           "month": 12,
@@ -927,7 +900,7 @@
           "total_opex": 13608937,
           "tax_umkm": 200902,
           "net_cashflow": 26370594,
-          "cum_cashflow": 51827042
+          "cum_cashflow": 2107042
         },
         {
           "month": 13,
@@ -941,7 +914,7 @@
           "total_opex": 14279758,
           "tax_umkm": 235089,
           "net_cashflow": 32502977,
-          "cum_cashflow": 84330019
+          "cum_cashflow": 34610019
         },
         {
           "month": 14,
@@ -955,7 +928,7 @@
           "total_opex": 14594163,
           "tax_umkm": 249237,
           "net_cashflow": 35004068,
-          "cum_cashflow": 119334087
+          "cum_cashflow": 69614087
         },
         {
           "month": 15,
@@ -969,7 +942,7 @@
           "total_opex": 14902280,
           "tax_umkm": 263103,
           "net_cashflow": 37455135,
-          "cum_cashflow": 156789222
+          "cum_cashflow": 107069222
         },
         {
           "month": 16,
@@ -983,7 +956,7 @@
           "total_opex": 15204234,
           "tax_umkm": 276691,
           "net_cashflow": 39857183,
-          "cum_cashflow": 196646405
+          "cum_cashflow": 146926405
         },
         {
           "month": 17,
@@ -997,7 +970,7 @@
           "total_opex": 15500150,
           "tax_umkm": 290007,
           "net_cashflow": 42211189,
-          "cum_cashflow": 238857594
+          "cum_cashflow": 189137594
         },
         {
           "month": 18,
@@ -1011,7 +984,7 @@
           "total_opex": 15790147,
           "tax_umkm": 303057,
           "net_cashflow": 44518115,
-          "cum_cashflow": 283375709
+          "cum_cashflow": 233655709
         },
         {
           "month": 19,
@@ -1025,7 +998,7 @@
           "total_opex": 16074344,
           "tax_umkm": 315845,
           "net_cashflow": 46778903,
-          "cum_cashflow": 330154612
+          "cum_cashflow": 280434612
         },
         {
           "month": 20,
@@ -1039,7 +1012,7 @@
           "total_opex": 16352857,
           "tax_umkm": 328379,
           "net_cashflow": 48994475,
-          "cum_cashflow": 379149087
+          "cum_cashflow": 329429087
         },
         {
           "month": 21,
@@ -1053,7 +1026,7 @@
           "total_opex": 16625800,
           "tax_umkm": 340661,
           "net_cashflow": 51165735,
-          "cum_cashflow": 430314822
+          "cum_cashflow": 380594822
         },
         {
           "month": 22,
@@ -1067,7 +1040,7 @@
           "total_opex": 16893284,
           "tax_umkm": 352698,
           "net_cashflow": 53293570,
-          "cum_cashflow": 483608392
+          "cum_cashflow": 433888392
         },
         {
           "month": 23,
@@ -1081,7 +1054,7 @@
           "total_opex": 17155418,
           "tax_umkm": 364494,
           "net_cashflow": 55378849,
-          "cum_cashflow": 538987241
+          "cum_cashflow": 489267241
         },
         {
           "month": 24,
@@ -1095,7 +1068,7 @@
           "total_opex": 17412310,
           "tax_umkm": 376054,
           "net_cashflow": 57422422,
-          "cum_cashflow": 596409663
+          "cum_cashflow": 546689663
         },
         {
           "month": 25,
@@ -1109,7 +1082,7 @@
           "total_opex": 17664063,
           "tax_umkm": 387383,
           "net_cashflow": 59425124,
-          "cum_cashflow": 655834787
+          "cum_cashflow": 606114787
         },
         {
           "month": 26,
@@ -1123,7 +1096,7 @@
           "total_opex": 17910782,
           "tax_umkm": 398485,
           "net_cashflow": 61387772,
-          "cum_cashflow": 717222559
+          "cum_cashflow": 667502559
         },
         {
           "month": 27,
@@ -1137,7 +1110,7 @@
           "total_opex": 18152566,
           "tax_umkm": 409365,
           "net_cashflow": 63311167,
-          "cum_cashflow": 780533726
+          "cum_cashflow": 730813726
         },
         {
           "month": 28,
@@ -1151,7 +1124,7 @@
           "total_opex": 18389515,
           "tax_umkm": 420028,
           "net_cashflow": 65196093,
-          "cum_cashflow": 845729819
+          "cum_cashflow": 796009819
         },
         {
           "month": 29,
@@ -1165,7 +1138,7 @@
           "total_opex": 18621725,
           "tax_umkm": 430478,
           "net_cashflow": 67043321,
-          "cum_cashflow": 912773140
+          "cum_cashflow": 863053140
         },
         {
           "month": 30,
@@ -1179,7 +1152,7 @@
           "total_opex": 18849290,
           "tax_umkm": 440718,
           "net_cashflow": 68853605,
-          "cum_cashflow": 981626745
+          "cum_cashflow": 931906745
         },
         {
           "month": 31,
@@ -1193,7 +1166,7 @@
           "total_opex": 19072305,
           "tax_umkm": 450754,
           "net_cashflow": 70627682,
-          "cum_cashflow": 1052254427
+          "cum_cashflow": 1002534427
         },
         {
           "month": 32,
@@ -1207,7 +1180,7 @@
           "total_opex": 19290858,
           "tax_umkm": 460589,
           "net_cashflow": 72366279,
-          "cum_cashflow": 1124620706
+          "cum_cashflow": 1074900706
         },
         {
           "month": 33,
@@ -1221,7 +1194,7 @@
           "total_opex": 19505041,
           "tax_umkm": 470227,
           "net_cashflow": 74070103,
-          "cum_cashflow": 1198690809
+          "cum_cashflow": 1148970809
         },
         {
           "month": 34,
@@ -1235,7 +1208,7 @@
           "total_opex": 19714940,
           "tax_umkm": 479672,
           "net_cashflow": 75739852,
-          "cum_cashflow": 1274430661
+          "cum_cashflow": 1224710661
         },
         {
           "month": 35,
@@ -1249,7 +1222,7 @@
           "total_opex": 19920642,
           "tax_umkm": 488929,
           "net_cashflow": 77376204,
-          "cum_cashflow": 1351806865
+          "cum_cashflow": 1302086865
         },
         {
           "month": 36,
@@ -1263,18 +1236,18 @@
           "total_opex": 20122229,
           "tax_umkm": 498000,
           "net_cashflow": 78979830,
-          "cum_cashflow": 1430786695
+          "cum_cashflow": 1381066695
         }
       ]
     },
     "optimis": {
       "name": "Optimis",
-      "payback_months": 7.68,
+      "payback_months": 9.39,
       "operational_bep_month": 5,
-      "npv_3y": 1542973887,
-      "irr_annual_pct": 693.6,
-      "roi_1y_pct": 138.1,
-      "roi_3y_pct": 1864.2,
+      "npv_3y": 1493253887,
+      "irr_annual_pct": 436.1,
+      "roi_1y_pct": 59.6,
+      "roi_3y_pct": 1216.2,
       "total_revenue_3y": 2611340428,
       "total_net_profit_3y": 1983468124,
       "years": [
@@ -1286,7 +1259,7 @@
           "opex": 153452801,
           "tax": 1979376,
           "net_profit": 240443039,
-          "cum_cashflow": 139463039
+          "cum_cashflow": 89743039
         },
         {
           "year": 2,
@@ -1296,7 +1269,7 @@
           "opex": 209147412,
           "tax": 4569633,
           "net_profit": 700209667,
-          "cum_cashflow": 839672706
+          "cum_cashflow": 789952706
         },
         {
           "year": 3,
@@ -1306,7 +1279,7 @@
           "opex": 252215390,
           "tax": 6507692,
           "net_profit": 1042815418,
-          "cum_cashflow": 1882488124
+          "cum_cashflow": 1832768124
         }
       ],
       "monthly": [
@@ -1322,7 +1295,7 @@
           "total_opex": 10775000,
           "tax_umkm": 69375,
           "net_cashflow": 3030625,
-          "cum_cashflow": -97949375
+          "cum_cashflow": -147669375
         },
         {
           "month": 2,
@@ -1336,7 +1309,7 @@
           "total_opex": 11000000,
           "tax_umkm": 79500,
           "net_cashflow": 4820500,
-          "cum_cashflow": -93128875
+          "cum_cashflow": -142848875
         },
         {
           "month": 3,
@@ -1350,7 +1323,7 @@
           "total_opex": 11225000,
           "tax_umkm": 89625,
           "net_cashflow": 6610375,
-          "cum_cashflow": -86518500
+          "cum_cashflow": -136238500
         },
         {
           "month": 4,
@@ -1364,7 +1337,7 @@
           "total_opex": 11875000,
           "tax_umkm": 122875,
           "net_cashflow": 12577125,
-          "cum_cashflow": -73941375
+          "cum_cashflow": -123661375
         },
         {
           "month": 5,
@@ -1378,7 +1351,7 @@
           "total_opex": 12175000,
           "tax_umkm": 136375,
           "net_cashflow": 14963625,
-          "cum_cashflow": -58977750
+          "cum_cashflow": -108697750
         },
         {
           "month": 6,
@@ -1392,7 +1365,7 @@
           "total_opex": 12475000,
           "tax_umkm": 149875,
           "net_cashflow": 17350125,
-          "cum_cashflow": -41627625
+          "cum_cashflow": -91347625
         },
         {
           "month": 7,
@@ -1406,7 +1379,7 @@
           "total_opex": 13168500,
           "tax_umkm": 185082,
           "net_cashflow": 23662918,
-          "cum_cashflow": -17964707
+          "cum_cashflow": -67684707
         },
         {
           "month": 8,
@@ -1420,7 +1393,7 @@
           "total_opex": 13505130,
           "tax_umkm": 200231,
           "net_cashflow": 26340809,
-          "cum_cashflow": 8376102
+          "cum_cashflow": -41343898
         },
         {
           "month": 9,
@@ -1434,7 +1407,7 @@
           "total_opex": 13835027,
           "tax_umkm": 215076,
           "net_cashflow": 28965144,
-          "cum_cashflow": 37341246
+          "cum_cashflow": -12378754
         },
         {
           "month": 10,
@@ -1448,7 +1421,7 @@
           "total_opex": 14158327,
           "tax_umkm": 229625,
           "net_cashflow": 31536990,
-          "cum_cashflow": 68878236
+          "cum_cashflow": 19158236
         },
         {
           "month": 11,
@@ -1462,7 +1435,7 @@
           "total_opex": 14475160,
           "tax_umkm": 243882,
           "net_cashflow": 34057401,
-          "cum_cashflow": 102935637
+          "cum_cashflow": 53215637
         },
         {
           "month": 12,
@@ -1476,7 +1449,7 @@
           "total_opex": 14785657,
           "tax_umkm": 257855,
           "net_cashflow": 36527402,
-          "cum_cashflow": 139463039
+          "cum_cashflow": 89743039
         },
         {
           "month": 13,
@@ -1490,7 +1463,7 @@
           "total_opex": 15514944,
           "tax_umkm": 294672,
           "net_cashflow": 43124880,
-          "cum_cashflow": 182587919
+          "cum_cashflow": 132867919
         },
         {
           "month": 14,
@@ -1504,7 +1477,7 @@
           "total_opex": 15886645,
           "tax_umkm": 311399,
           "net_cashflow": 46081762,
-          "cum_cashflow": 228669681
+          "cum_cashflow": 178949681
         },
         {
           "month": 15,
@@ -1518,7 +1491,7 @@
           "total_opex": 16250912,
           "tax_umkm": 327791,
           "net_cashflow": 48979507,
-          "cum_cashflow": 277649188
+          "cum_cashflow": 227929188
         },
         {
           "month": 16,
@@ -1532,7 +1505,7 @@
           "total_opex": 16607894,
           "tax_umkm": 343855,
           "net_cashflow": 51819296,
-          "cum_cashflow": 329468484
+          "cum_cashflow": 279748484
         },
         {
           "month": 17,
@@ -1546,7 +1519,7 @@
           "total_opex": 16957736,
           "tax_umkm": 359598,
           "net_cashflow": 54602291,
-          "cum_cashflow": 384070775
+          "cum_cashflow": 334350775
         },
         {
           "month": 18,
@@ -1560,7 +1533,7 @@
           "total_opex": 17300581,
           "tax_umkm": 375026,
           "net_cashflow": 57329625,
-          "cum_cashflow": 441400400
+          "cum_cashflow": 391680400
         },
         {
           "month": 19,
@@ -1574,7 +1547,7 @@
           "total_opex": 17636570,
           "tax_umkm": 390146,
           "net_cashflow": 60002411,
-          "cum_cashflow": 501402811
+          "cum_cashflow": 451682811
         },
         {
           "month": 20,
@@ -1588,7 +1561,7 @@
           "total_opex": 17965838,
           "tax_umkm": 404963,
           "net_cashflow": 62621744,
-          "cum_cashflow": 564024555
+          "cum_cashflow": 514304555
         },
         {
           "month": 21,
@@ -1602,7 +1575,7 @@
           "total_opex": 18288522,
           "tax_umkm": 419483,
           "net_cashflow": 65188689,
-          "cum_cashflow": 629213244
+          "cum_cashflow": 579493244
         },
         {
           "month": 22,
@@ -1616,7 +1589,7 @@
           "total_opex": 18604751,
           "tax_umkm": 433714,
           "net_cashflow": 67704295,
-          "cum_cashflow": 696917539
+          "cum_cashflow": 647197539
         },
         {
           "month": 23,
@@ -1630,7 +1603,7 @@
           "total_opex": 18914656,
           "tax_umkm": 447660,
           "net_cashflow": 70169589,
-          "cum_cashflow": 767087128
+          "cum_cashflow": 717367128
         },
         {
           "month": 24,
@@ -1644,7 +1617,7 @@
           "total_opex": 19218363,
           "tax_umkm": 461326,
           "net_cashflow": 72585578,
-          "cum_cashflow": 839672706
+          "cum_cashflow": 789952706
         },
         {
           "month": 25,
@@ -1658,7 +1631,7 @@
           "total_opex": 19515996,
           "tax_umkm": 474720,
           "net_cashflow": 74953245,
-          "cum_cashflow": 914625951
+          "cum_cashflow": 864905951
         },
         {
           "month": 26,
@@ -1672,7 +1645,7 @@
           "total_opex": 19807676,
           "tax_umkm": 487845,
           "net_cashflow": 77273561,
-          "cum_cashflow": 991899512
+          "cum_cashflow": 942179512
         },
         {
           "month": 27,
@@ -1686,7 +1659,7 @@
           "total_opex": 20093522,
           "tax_umkm": 500709,
           "net_cashflow": 79547470,
-          "cum_cashflow": 1071446982
+          "cum_cashflow": 1021726982
         },
         {
           "month": 28,
@@ -1700,7 +1673,7 @@
           "total_opex": 20373652,
           "tax_umkm": 513314,
           "net_cashflow": 81775901,
-          "cum_cashflow": 1153222883
+          "cum_cashflow": 1103502883
         },
         {
           "month": 29,
@@ -1714,7 +1687,7 @@
           "total_opex": 20648179,
           "tax_umkm": 525668,
           "net_cashflow": 83959762,
-          "cum_cashflow": 1237182645
+          "cum_cashflow": 1187462645
         },
         {
           "month": 30,
@@ -1728,7 +1701,7 @@
           "total_opex": 20917215,
           "tax_umkm": 537775,
           "net_cashflow": 86099947,
-          "cum_cashflow": 1323282592
+          "cum_cashflow": 1273562592
         },
         {
           "month": 31,
@@ -1742,7 +1715,7 @@
           "total_opex": 21180871,
           "tax_umkm": 549639,
           "net_cashflow": 88197328,
-          "cum_cashflow": 1411479920
+          "cum_cashflow": 1361759920
         },
         {
           "month": 32,
@@ -1756,7 +1729,7 @@
           "total_opex": 21439254,
           "tax_umkm": 561266,
           "net_cashflow": 90252762,
-          "cum_cashflow": 1501732682
+          "cum_cashflow": 1452012682
         },
         {
           "month": 33,
@@ -1770,7 +1743,7 @@
           "total_opex": 21692468,
           "tax_umkm": 572661,
           "net_cashflow": 92267087,
-          "cum_cashflow": 1593999769
+          "cum_cashflow": 1544279769
         },
         {
           "month": 34,
@@ -1784,7 +1757,7 @@
           "total_opex": 21940619,
           "tax_umkm": 583828,
           "net_cashflow": 94241125,
-          "cum_cashflow": 1688240894
+          "cum_cashflow": 1638520894
         },
         {
           "month": 35,
@@ -1798,7 +1771,7 @@
           "total_opex": 22183807,
           "tax_umkm": 594771,
           "net_cashflow": 96175682,
-          "cum_cashflow": 1784416576
+          "cum_cashflow": 1734696576
         },
         {
           "month": 36,
@@ -1812,7 +1785,7 @@
           "total_opex": 22422131,
           "tax_umkm": 605496,
           "net_cashflow": 98071548,
-          "cum_cashflow": 1882488124
+          "cum_cashflow": 1832768124
         }
       ]
     }

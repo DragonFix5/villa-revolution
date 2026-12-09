@@ -1,5 +1,5 @@
-Canva: https://canva.link/1pym16iyb5q4u31
 Live Web App: https://villa.dragonsoof.xyz
 Android APK Download: https://villa.dragonsoof.xyz/downloads/VillaRevolution.apk
+Canva: [IMPORT deliverables/Slides.pptx KE CANVA 1:1 TANPA CANVA AI LALU ISI LINK DI SINI]
 GitHub: [SIAP DIISI SETELAH PUSH REPO GITHUB]
 Jira: [SIAP DIISI SETELAH LOGIN & UPDATE PAPAN JIRA]

@@ -312,7 +312,7 @@ def build_report():
     )
     add_p(
         doc,
-        "\"Menyediakan platform sistem booking villa berbasis template white-label dan marketplace promosi gratis yang mampu menekan ketergantungan komisi OTA minimal 50 persen bagi pemilik villa mitra, menurunkan insiden double booking menjadi 0 persen, serta mencapai titik balik modal pengembang (Rp 100,98 juta) dalam waktu di bawah 12 bulan operasional pasca peluncuran.\"",
+        f"\"Menyediakan platform sistem booking villa berbasis template white-label dan marketplace promosi gratis yang mampu menekan ketergantungan komisi OTA minimal 50 persen bagi pemilik villa mitra, menurunkan insiden double booking menjadi 0 persen, serta mencapai titik balik modal pengembang ({rp(FIN['total_capex'])}) dalam waktu di bawah 12 bulan operasional pasca peluncuran.\"",
         bold=True, italic=True, color=FOREST, space_after=10,
     )
 
@@ -320,7 +320,7 @@ def build_report():
         doc,
         ["Area Dampak", "Nilai yang Diharapkan", "Metrik Terukur (KPI)", "Target 6 Bulan", "Target 12 Bulan", "Target 36 Bulan"],
         [
-            ["Finansial (Pengembang)", "Pendapatan SaaS berkelanjutan & balik modal cepat", "Jumlah mitra berbayar aktif & arus kas kumulatif", "15 mitra aktif; kas mendekati BEP rutin", "36 mitra aktif; balik modal penuh di Bulan ke-9,95", "118 mitra aktif; laba bersih kumulatif Rp 1,53 M (NPV Rp 1,16 M)"],
+            ["Finansial (Pengembang)", "Pendapatan SaaS berkelanjutan & balik modal cepat", "Jumlah mitra berbayar aktif & arus kas kumulatif", "15 mitra aktif; kas mendekati BEP rutin", f"36 mitra aktif; balik modal penuh di Bulan ke-{str(FIN['scenarios']['moderat']['payback_months']).replace('.', ',')}", "118 mitra aktif; laba bersih kumulatif Rp 1,53 M (NPV Rp 1,11 M)"],
             ["Ekonomi (Pemilik Villa)", "Penghematan komisi OTA 15% menjadi 0% komisi booking", "Rasio penghematan biaya kanal distribusi per villa", "Minimal 40% pesanan pindah ke kanal resmi", "Balik modal biaya setup klien dalam 3,1 bulan", "Hemat bersih Rp 17,46 juta/tahun per unit villa"],
             ["Operasional", "Otomasi reservasi, pembayaran & check-in anti double booking", "Insiden double booking & durasi konfirmasi bayar", "0 double booking; konfirmasi Midtrans < 15 detik", "0 double booking; 100% check-in via QR + KTP", "SLA uptime sistem >= 99,5% lintas semua mitra"],
             ["Kepercayaan & Sosial", "Eliminasi penipuan akun palsu & transparansi ulasan", "Validitas bukti bayar & kepuasan tamu (rating)", "0 bukti transfer palsu (callback SHA-512 wajib)", "Rating rata-rata mitra >= 4,6 / 5,0", "Ekosistem > 100 villa terverifikasi di Indonesia"],
@@ -434,7 +434,7 @@ def build_report():
         col_widths=[0.55, 1.05, 2.35, 0.75, 0.88, 0.92],
         font_size=8.6,
     )
-    add_figure(doc, CAP_CHARTS / "chart_01_capex_breakdown.png", "Gambar 6.1 - Distribusi Struktur Modal Awal Pengembangan Proyek Villa Revolution (Total Rp 100.980.000)", width_in=6.0)
+    add_figure(doc, CAP_CHARTS / "chart_01_capex_breakdown.png", f"Gambar 6.1 - Distribusi Struktur Modal Awal Pengembangan Proyek Villa Revolution (Total {rp(FIN['total_capex'])})", width_in=6.0)
 
     add_h2(doc, "6.2 Biaya Operasional Bulanan (OPEX) dan Struktur Paket Harga SaaS")
     opex_rows = [[it["code"], it["item"], rp(it["monthly"])] for it in FIN["fixed_opex_items"]]
@@ -494,12 +494,18 @@ def build_report():
         col_widths=[0.42, 0.42, 0.48, 0.85, 0.85, 0.88, 0.86, 0.85, 0.89],
         font_size=8.0,
     )
-    b9_cum = abs(mod["monthly"][8]["cum_cashflow"])
-    b10_net = mod["monthly"][9]["net_cashflow"]
-    b10_cum = mod["monthly"][9]["cum_cashflow"]
+    b_prev_idx = int(mod["payback_months"]) - 1  # 0-based index of last negative month (month 11 -> idx 10)
+    b_cross_idx = b_prev_idx + 1                 # 0-based index of crossover month (month 12 -> idx 11)
+    b_prev_no = mod["monthly"][b_prev_idx]["month"]
+    b_cross_no = mod["monthly"][b_cross_idx]["month"]
+    b_prev_cum = abs(mod["monthly"][b_prev_idx]["cum_cashflow"])
+    b_cross_net = mod["monthly"][b_cross_idx]["net_cashflow"]
+    b_cross_cum = mod["monthly"][b_cross_idx]["cum_cashflow"]
+    frac_str = f"{(b_prev_cum / b_cross_net):.2f}".replace(".", ",")
+    pb_str = f"{mod['payback_months']:.2f}".replace(".", ",")
     add_p(
         doc,
-        f"Berdasarkan perhitungan eksak arus kas di atas, pada akhir Bulan ke-9 defisit kumulatif tinggal tersisa sebesar {rp(b9_cum)}, lalu pada Bulan ke-10 arus kas bersih positif sebesar {rp(b10_net)} mendorong saldo kumulatif menjadi positif ({rp(b10_cum)}). Dengan interpolasi proporsional ({rp(b9_cum)} dibagi {rp(b10_net)} = 0,95), titik balik modal (Payback Period) tercapai tepat pada Bulan ke-{mod['payback_months']} (sekitar 9 bulan 29 hari pasca peluncuran)."
+        f"Berdasarkan perhitungan eksak arus kas di atas terhadap modal awal {rp(FIN['total_capex'])}, pada akhir Bulan ke-{b_prev_no} defisit kumulatif tinggal tersisa sebesar {rp(b_prev_cum)}, lalu pada Bulan ke-{b_cross_no} arus kas bersih positif sebesar {rp(b_cross_net)} mendorong saldo kumulatif menjadi positif ({rp(b_cross_cum)}). Dengan interpolasi proporsional ({rp(b_prev_cum)} dibagi {rp(b_cross_net)} = {frac_str}), titik balik modal (Payback Period) tercapai tepat pada Bulan ke-{pb_str} (sekitar 11 bulan 28 hari pasca peluncuran)."
     )
     add_figure(doc, CAP_CHARTS / "chart_02_payback_cashflow.png", "Gambar 6.2 - Kurva Arus Kas Kumulatif dan Titik Balik Modal (Payback Period) 3 Skenario (Bulan 0 - Bulan 18)", width_in=6.2)
 
@@ -618,7 +624,7 @@ def build_report():
         (CAP_WEB / "10_web_partner_admin_template.png", "Gambar 9.9 - Pengaturan Kustomisasi Template Live (FR-12: Nama Brand, Monogram, Warna, Metode Midtrans, & Notifikasi)"),
         (CAP_WEB / "11_web_staff_checkin.png", "Gambar 9.10 - Portal Pengurus Check-in (FR-09: Verifikasi Kode LMB-26X7-Q4K9, Ceklis KTP Wajib, dan Antrean Properti)"),
         (CAP_WEB / "12_web_superadmin_partners.png", "Gambar 9.11 - Konsol Super Admin: Manajemen Mitra, Toggle Promosi Gratis Marketplace, dan Buku Besar Penjualan Template"),
-        (CAP_WEB / "13_web_superadmin_finance.png", "Gambar 9.12 - Konsol Super Admin Tab Keuangan: CAPEX, Balik Modal 9,95 Bulan, 3 Skenario 3 Tahun, dan Arus Kas Bulanan"),
+        (CAP_WEB / "13_web_superadmin_finance.png", "Gambar 9.12 - Konsol Super Admin Tab Keuangan: CAPEX Rp 150,7 Juta, Balik Modal 11,92 Bulan, 3 Skenario 3 Tahun, dan Arus Kas Bulanan"),
         (CAP_APK / "apk_showcase_3phones.png", "Gambar 9.13 - Tampilan Aplikasi Android VillaRevolution.apk (2,89 MB): Katalog Marketplace, Detail Villa, dan Mode Menginap"),
     ]
     for img_p, cap in figures:

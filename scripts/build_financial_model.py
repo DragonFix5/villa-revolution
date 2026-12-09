@@ -28,26 +28,24 @@ for d in (DOCS_DIR, CHARTS_DIR, DELIV_DIR):
 
 # =============================================================================
 # 1. CAPEX / MODAL AWAL PENGEMBANGAN PROYEK (16 MINGGU / 4 BULAN)
+#    Diselaraskan 1:1 dengan tabel Konsep Budgeting Kelompok KonfirmasiPembayaran
 # =============================================================================
 CAPEX_ITEMS = [
     # (kode, kategori, item, satuan, qty, harga_satuan)
-    ("C-01", "SDM Pengembangan", "Project Manager / Scrum Master (Muhammad Fairuuz Bahii Syah)", "Orang-Bulan", 4, 4_500_000),
-    ("C-02", "SDM Pengembangan", "UI/UX Designer (Jellvin Jomerin)", "Orang-Bulan", 4, 4_000_000),
-    ("C-03", "SDM Pengembangan", "Frontend Developer Web & Android APK (Matthew Aziel Larumunde)", "Orang-Bulan", 4, 4_500_000),
-    ("C-04", "SDM Pengembangan", "Backend Developer API, DB & Midtrans (I Made Anggirah Kesa)", "Orang-Bulan", 4, 4_500_000),
-    ("C-05", "SDM Pengembangan", "Quality Assurance & UAT Engineer (Farras Ghazam Hanel)", "Orang-Bulan", 4, 3_500_000),
-    ("C-06", "Infrastruktur & Cloud", "Cloud VPS Produksi & Staging + Managed Backup (Masa Dev)", "Bulan", 4, 600_000),
-    ("C-07", "Infrastruktur & Cloud", "Domain Resmi, SSL Wildcard & Konfigurasi Email Bisnis", "Paket/Thn", 1, 750_000),
-    ("C-08", "Lisensi & Rilis", "Registrasi Google Play Console Developer (Android APK)", "Sekali Bayar", 1, 400_000),
-    ("C-09", "Integrasi & Uji", "Integrasi Midtrans, WhatsApp API Sandbox & Perangkat Uji", "Paket", 1, 2_250_000),
-    ("C-10", "Pilot & Dokumentasi", "Pelatihan Pilot 2 Mitra Villa, Dokumentasi & Materi Rilis", "Paket", 1, 2_000_000),
+    ("C-01", "SDM Pengembangan", "Project Manager (Muhammad Fairuuz Bahii Syah)", "Bulan", 4, 8_000_000),
+    ("C-02", "SDM Pengembangan", "Frontend Developer (Matthew Aziel Larumunde)", "Bulan", 4, 7_000_000),
+    ("C-03", "SDM Pengembangan", "Backend Developer (I Made Anggirah Kesa)", "Bulan", 4, 7_000_000),
+    ("C-04", "SDM Pengembangan", "Quality Assurance (Farras Ghazam Hanel)", "Bulan", 4, 5_000_000),
+    ("C-05", "SDM Pengembangan", "UI/UX Designer (Jellvin Jomerin)", "Bulan", 4, 6_000_000),
+    ("C-06", "Infrastruktur & Cloud", "Server, domain & storage (masa proyek)", "Bulan", 4, 750_000),
+    ("C-07", "Layanan Eksternal", "Payment gateway, WA API, email (paket selama proyek)", "Paket", 1, 2_000_000),
 ]
 
-subtotal_capex = sum(qty * price for _, _, _, _, qty, price in CAPEX_ITEMS)
+subtotal_capex = sum(qty * price for _, _, _, _, qty, price in CAPEX_ITEMS)  # Rp 137.000.000
 contingency_rate = 0.10
-contingency_amount = int(round(subtotal_capex * contingency_rate))
-CAPEX_ITEMS.append(("C-11", "Cadangan Risiko", "Kontingensi Proyek (10% dari Subtotal Biaya Pengembangan)", "Paket", 1, contingency_amount))
-TOTAL_CAPEX = subtotal_capex + contingency_amount  # Rp 100.980.000
+contingency_amount = int(round(subtotal_capex * contingency_rate))          # Rp 13.700.000
+CAPEX_ITEMS.append(("C-08", "Cadangan Risiko", "Cadangan risiko (10% dari subtotal)", "Paket", 1, contingency_amount))
+TOTAL_CAPEX = subtotal_capex + contingency_amount  # Rp 150.700.000
 
 
 # =============================================================================
@@ -438,20 +436,20 @@ def build_charts():
     import matplotlib.pyplot as plt
     import matplotlib.ticker as mtick
 
-    BG = "#F7F4EE"
-    CARD = "#FFFFFF"
-    INK = "#1C1917"
-    MUTED = "#57534E"
-    GRID = "#E5DFD4"
-    FOREST = "#1B4332"
-    SAGE = "#407960"
-    TERRA = "#B45309"
-    SAND = "#A89F91"
-    RED = "#991B1B"
+    BG = "#FFFFFF"
+    CARD = "#F7F9F8"
+    INK = "#141A18"
+    MUTED = "#5A6460"
+    GRID = "#DCE7E2"
+    FOREST = "#17463C"
+    SAGE = "#2F6B5B"
+    TERRA = "#A9824A"
+    SAND = "#8C948F"
+    RED = "#9E4A3C"
 
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
-        "axes.edgecolor": "#D6D0C4",
+        "axes.edgecolor": "#C9D8D2",
         "axes.linewidth": 0.9,
         "figure.facecolor": BG,
         "axes.facecolor": CARD,
@@ -509,13 +507,13 @@ def build_charts():
     ax.plot(months, c_kon, color=TERRA, linewidth=2.0, linestyle="--", label=f"Konservatif (Balik Modal: Bln {kon['payback_months']})")
 
     pb = mod["payback_months"]
-    ax.scatter([pb], [0], color=RED, s=55, zorder=6)
+    ax.scatter([pb], [0], color=RED, s=65, zorder=6)
     ax.annotate(
-        f"Titik Balik Modal Target\nBulan ke-{pb}",
-        xy=(pb, 0), xytext=(pb - 5.2, 145),
-        fontsize=9.2, fontweight="bold", color=INK,
-        bbox=dict(boxstyle="round,pad=0.45", facecolor=CARD, edgecolor=FOREST, linewidth=1.1),
-        arrowprops=dict(arrowstyle="-|>", color=FOREST, lw=1.2),
+        f"Titik Balik Modal Target\nBulan ke-{pb:.2f}".replace(".", ","),
+        xy=(pb, 0), xytext=(max(1.5, pb - 6.8), 115),
+        fontsize=9.4, fontweight="bold", color=INK,
+        bbox=dict(boxstyle="round,pad=0.45", facecolor="#FFFFFF", edgecolor=FOREST, linewidth=1.2),
+        arrowprops=dict(arrowstyle="-|>", color=FOREST, lw=1.3),
     )
 
     ax.set_xticks(range(0, 19, 2))
