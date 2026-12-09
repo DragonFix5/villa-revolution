@@ -1,78 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/rootContainer"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
   android:orientation="vertical"
-  android:background="#F7F4EE">
+  android:background="#F4F2ED">
 
-  <!-- Native Editorial Top Header -->
-  <LinearLayout
+  <!-- Dynamic Brand-Synced Status Bar Inset Spacer (Android 8-16 Edge-to-Edge Safe) -->
+  <View
+    android:id="@+id/statusBarSpacer"
     android:layout_width="match_parent"
-    android:layout_height="56dp"
-    android:background="#1B4332"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:paddingStart="16dp"
-    android:paddingEnd="14dp">
-
-    <TextView
-      android:layout_width="34dp"
-      android:layout_height="34dp"
-      android:background="#275C45"
-      android:gravity="center"
-      android:text="VR"
-      android:textColor="#FFFFFF"
-      android:textSize="14sp"
-      android:textStyle="bold" />
-
-    <LinearLayout
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
-      android:layout_marginStart="11dp"
-      android:layout_weight="1"
-      android:orientation="vertical">
-
-      <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/app_name"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        android:textStyle="bold" />
-
-      <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/app_subtitle"
-        android:textColor="#D8E8DF"
-        android:textSize="11sp" />
-    </LinearLayout>
-
-    <TextView
-      android:id="@+id/btnRefresh"
-      android:layout_width="wrap_content"
-      android:layout_height="32dp"
-      android:background="#275C45"
-      android:gravity="center"
-      android:paddingStart="12dp"
-      android:paddingEnd="12dp"
-      android:text="Muat Ulang"
-      android:textColor="#FFFFFF"
-      android:textSize="12sp"
-      android:textStyle="bold" />
-  </LinearLayout>
+    android:layout_height="0dp"
+    android:background="#1B4332" />
 
   <ProgressBar
     android:id="@+id/progressBar"
     style="?android:attr/progressBarStyleHorizontal"
     android:layout_width="match_parent"
-    android:layout_height="3dp"
+    android:layout_height="2dp"
     android:max="100"
-    android:progressTint="#B45309"
-    android:progressBackgroundTint="#E2DCD0"
+    android:progressTint="#D97706"
+    android:progressBackgroundTint="#1B4332"
     android:visibility="gone" />
 
-  <!-- Main Live WebView + Offline Fallback -->
+  <!-- Main Live Native-Styled App WebView + Offline Fallback -->
   <FrameLayout
     android:layout_width="match_parent"
     android:layout_height="0dp"
@@ -81,13 +32,14 @@
     <WebView
       android:id="@+id/webView"
       android:layout_width="match_parent"
-      android:layout_height="match_parent" />
+      android:layout_height="match_parent"
+      android:overScrollMode="never" />
 
     <LinearLayout
       android:id="@+id/offlinePanel"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:background="#F7F4EE"
+      android:background="#F4F2ED"
       android:gravity="center"
       android:orientation="vertical"
       android:padding="28dp"
@@ -98,23 +50,23 @@
         android:layout_height="wrap_content"
         android:text="@string/offline_title"
         android:textColor="#1C1917"
-        android:textSize="22sp"
+        android:textSize="20sp"
         android:textStyle="bold" />
 
       <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="8dp"
         android:gravity="center"
         android:text="@string/offline_desc"
         android:textColor="#57534E"
-        android:textSize="14sp" />
+        android:textSize="13.5sp" />
 
       <Button
         android:id="@+id/btnRetryOffline"
         android:layout_width="wrap_content"
         android:layout_height="44dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="18dp"
         android:backgroundTint="#1B4332"
         android:text="@string/retry_btn"
         android:textColor="#FFFFFF" />
@@ -125,107 +77,143 @@
   <View
     android:layout_width="match_parent"
     android:layout_height="1dp"
-    android:background="#E2DCD0" />
+    android:background="#E6E0D5" />
 
-  <!-- Native 4-Tab Bottom Navigation Bar (Pure Crisp PNG Icons, ZERO SVG/Vector) -->
+  <!-- Native Role-Aware Bottom Navigation Bar (Pure Crisp PNG Icons, ZERO SVG/Vector) -->
   <LinearLayout
+    android:id="@+id/bottomNavContainer"
     android:layout_width="match_parent"
-    android:layout_height="62dp"
+    android:layout_height="wrap_content"
     android:background="#FFFFFF"
-    android:orientation="horizontal"
-    android:weightSum="4">
+    android:orientation="vertical">
 
     <LinearLayout
-      android:id="@+id/tabExplore"
-      android:layout_width="0dp"
-      android:layout_height="match_parent"
-      android:layout_weight="1"
-      android:gravity="center"
-      android:orientation="vertical">
-      <ImageView
-        android:id="@+id/icExplore"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
-        android:src="@drawable/ic_nav_home"
-        android:contentDescription="@string/tab_explore" />
-      <TextView
-        android:id="@+id/lblExplore"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="3dp"
-        android:text="@string/tab_explore"
-        android:textColor="#1B4332"
-        android:textSize="11sp"
-        android:textStyle="bold" />
-    </LinearLayout>
+      android:id="@+id/bottomNavRow"
+      android:layout_width="match_parent"
+      android:layout_height="64dp"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+      android:paddingStart="6dp"
+      android:paddingEnd="6dp">
 
-    <LinearLayout
-      android:id="@+id/tabOrders"
-      android:layout_width="0dp"
-      android:layout_height="match_parent"
-      android:layout_weight="1"
-      android:gravity="center"
-      android:orientation="vertical">
-      <ImageView
-        android:id="@+id/icOrders"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
-        android:src="@drawable/ic_nav_calendar"
-        android:contentDescription="@string/tab_orders" />
-      <TextView
-        android:id="@+id/lblOrders"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="3dp"
-        android:text="@string/tab_orders"
-        android:textColor="#6E6861"
-        android:textSize="11sp" />
-    </LinearLayout>
+      <LinearLayout
+        android:id="@+id/tab0"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+        <FrameLayout
+          android:id="@+id/pill0"
+          android:layout_width="54dp"
+          android:layout_height="30dp"
+          android:foregroundGravity="center">
+          <ImageView
+            android:id="@+id/ic0"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_nav_home"
+            android:contentDescription="@string/tab_explore" />
+        </FrameLayout>
+        <TextView
+          android:id="@+id/lbl0"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:text="@string/tab_explore"
+          android:textColor="#1B4332"
+          android:textSize="11sp"
+          android:textStyle="bold" />
+      </LinearLayout>
 
-    <LinearLayout
-      android:id="@+id/tabInstay"
-      android:layout_width="0dp"
-      android:layout_height="match_parent"
-      android:layout_weight="1"
-      android:gravity="center"
-      android:orientation="vertical">
-      <ImageView
-        android:id="@+id/icInstay"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
-        android:src="@drawable/ic_nav_key"
-        android:contentDescription="@string/tab_instay" />
-      <TextView
-        android:id="@+id/lblInstay"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="3dp"
-        android:text="@string/tab_instay"
-        android:textColor="#6E6861"
-        android:textSize="11sp" />
-    </LinearLayout>
+      <LinearLayout
+        android:id="@+id/tab1"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+        <FrameLayout
+          android:id="@+id/pill1"
+          android:layout_width="54dp"
+          android:layout_height="30dp">
+          <ImageView
+            android:id="@+id/ic1"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_nav_calendar"
+            android:contentDescription="@string/tab_orders" />
+        </FrameLayout>
+        <TextView
+          android:id="@+id/lbl1"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:text="@string/tab_orders"
+          android:textColor="#6E6861"
+          android:textSize="11sp" />
+      </LinearLayout>
 
-    <LinearLayout
-      android:id="@+id/tabAccount"
-      android:layout_width="0dp"
-      android:layout_height="match_parent"
-      android:layout_weight="1"
-      android:gravity="center"
-      android:orientation="vertical">
-      <ImageView
-        android:id="@+id/icAccount"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
-        android:src="@drawable/ic_nav_user"
-        android:contentDescription="@string/tab_account" />
-      <TextView
-        android:id="@+id/lblAccount"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="3dp"
-        android:text="@string/tab_account"
-        android:textColor="#6E6861"
-        android:textSize="11sp" />
+      <LinearLayout
+        android:id="@+id/tab2"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+        <FrameLayout
+          android:id="@+id/pill2"
+          android:layout_width="54dp"
+          android:layout_height="30dp">
+          <ImageView
+            android:id="@+id/ic2"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_nav_key"
+            android:contentDescription="@string/tab_instay" />
+        </FrameLayout>
+        <TextView
+          android:id="@+id/lbl2"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:text="@string/tab_instay"
+          android:textColor="#6E6861"
+          android:textSize="11sp" />
+      </LinearLayout>
+
+      <LinearLayout
+        android:id="@+id/tab3"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+        <FrameLayout
+          android:id="@+id/pill3"
+          android:layout_width="54dp"
+          android:layout_height="30dp">
+          <ImageView
+            android:id="@+id/ic3"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_nav_user"
+            android:contentDescription="@string/tab_account" />
+        </FrameLayout>
+        <TextView
+          android:id="@+id/lbl3"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="2dp"
+          android:text="@string/tab_account"
+          android:textColor="#6E6861"
+          android:textSize="11sp" />
+      </LinearLayout>
+
     </LinearLayout>
   </LinearLayout>
 </LinearLayout>

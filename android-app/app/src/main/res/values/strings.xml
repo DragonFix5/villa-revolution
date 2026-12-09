@@ -5,7 +5,7 @@
   <string name="tab_explore">Jelajah</string>
   <string name="tab_orders">Pesanan</string>
   <string name="tab_instay">Menginap</string>
-  <string name="tab_account">Portal</string>
+  <string name="tab_account">Akun</string>
   <string name="offline_title">Koneksi Terputus</string>
   <string name="offline_desc">Periksa sambungan internet perangkat Anda lalu tekan Muat Ulang untuk terhubung kembali ke server Villa Revolution.</string>
   <string name="retry_btn">Muat Ulang</string>

@@ -45,12 +45,763 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
+body.client-android {
+  background: #F4F2ED;
+  font-size: 14px;
+  -webkit-tap-highlight-color: transparent;
+}
 body.client-android .vr-nav,
 body.client-android .vr-footer,
 body.embed-web .vr-nav,
 body.embed-web .vr-footer { display: none; }
-body.client-android .vr-main,
+body.client-android .vr-main { padding-bottom: 18px; }
 body.embed-web .vr-main { padding-bottom: 24px; }
+
+/* Native Bottom-Sheet Modals & Toast in Android App Mode */
+body.client-android .vr-modal-backdrop {
+  align-items: end;
+  padding: 0;
+}
+body.client-android .vr-modal {
+  max-width: 100%;
+  max-height: 92vh;
+  border-radius: 22px 22px 0 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+body.client-android .vr-modal::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: #D6D0C4;
+  margin: 10px auto 2px;
+}
+body.client-android .vr-modal-head { padding: 10px 18px 14px; }
+body.client-android .vr-modal-head h3 { font-size: 17px; font-family: var(--sans); font-weight: 700; }
+body.client-android .vr-modal-body { padding: 16px 18px 24px; }
+body.client-android .vr-modal-body .vr-pay-grid,
+body.client-android .vr-modal-body .vr-ev-grid {
+  grid-template-columns: 1fr !important;
+  gap: 12px !important;
+  text-align: center;
+}
+body.client-android .vr-toast {
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  max-width: none;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   AGODA / GOJEK NATIVE MOBILE APP INTERFACE (?client=android)
+   Zero SVG, Zero Emoji, Crisp Raster PNG Icons
+   ========================================================================== */
+.mapp-top-curve {
+  background: var(--brand);
+  color: #FFFFFF;
+  padding: 12px 16px 38px;
+  border-radius: 0 0 24px 24px;
+  transition: background-color 220ms ease;
+}
+.mapp-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mapp-greet-sub {
+  font-size: 11.5px;
+  opacity: 0.86;
+  line-height: 1.25;
+}
+.mapp-greet-title {
+  margin: 2px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.mapp-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: none;
+}
+.mapp-user-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--brand);
+  font-size: 10.5px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.mapp-search-float {
+  margin: -24px 16px 14px;
+  background: #FFFFFF;
+  border-radius: 15px;
+  border: 1px solid #E6E0D5;
+  padding: 7px 8px 7px 13px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  box-shadow: 0 10px 26px rgba(20, 26, 24, 0.11);
+}
+.mapp-search-float input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.mapp-search-float input::placeholder { color: #8C857B; }
+.mapp-search-go {
+  border: 0;
+  background: var(--brand);
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  flex: none;
+}
+
+/* Gojek 4-Tile Quick Service Dock */
+.mapp-dock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 2px 14px 14px;
+}
+.mapp-dock-btn {
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.mapp-dock-tile {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(28, 25, 23, 0.05);
+  box-shadow: 0 3px 10px rgba(28, 25, 23, 0.05);
+}
+.mapp-dock-tile.t-forest { background: #E3F2EA; }
+.mapp-dock-tile.t-amber { background: #FCEEDC; }
+.mapp-dock-tile.t-sage { background: #E9F0EC; }
+.mapp-dock-tile.t-sand { background: #EFEAE0; }
+.mapp-dock-btn span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 1.15;
+  text-align: center;
+}
+
+/* Compact Value Banner */
+.mapp-value-bar {
+  margin: 0 16px 14px;
+  background: #EBF5EF;
+  border: 1px solid #C6DFD1;
+  border-radius: 13px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mapp-value-ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--brand);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.mapp-value-copy strong {
+  display: block;
+  font-size: 12.5px;
+  color: #133124;
+  line-height: 1.25;
+}
+.mapp-value-copy small {
+  display: block;
+  font-size: 11px;
+  color: #3D5A4C;
+  line-height: 1.3;
+}
+
+/* Horizontal Filter Chips & Snap Carousels */
+.mapp-chips {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 0 16px 10px;
+  scrollbar-width: none;
+}
+.mapp-chips::-webkit-scrollbar,
+.mapp-hscroll::-webkit-scrollbar { display: none; }
+.mapp-chip {
+  white-space: nowrap;
+  border: 1px solid #E2DCD0;
+  background: #FFFFFF;
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: none;
+}
+.mapp-chip.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #FFFFFF;
+}
+.mapp-chip.soft {
+  background: #FBF9F5;
+  font-size: 11.5px;
+  padding: 5px 11px;
+}
+.mapp-chip.soft.active {
+  background: #FEF3E6;
+  border-color: #D97706;
+  color: #9A3412;
+}
+.mapp-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px 9px;
+  gap: 8px;
+}
+.mapp-sec-head h2 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+.mapp-sec-head small {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--brand);
+}
+.mapp-hscroll {
+  display: flex;
+  gap: 11px;
+  overflow-x: auto;
+  padding: 0 16px 14px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+/* Agoda Featured Vertical Snap Card */
+.mapp-feat-card {
+  flex: 0 0 238px;
+  scroll-snap-align: start;
+  background: #FFFFFF;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid #EAE5DC;
+  box-shadow: 0 4px 14px rgba(28, 25, 23, 0.06);
+  cursor: pointer;
+}
+.mapp-feat-media {
+  position: relative;
+  height: 134px;
+  background: #E2DCD0;
+  overflow: hidden;
+}
+.mapp-feat-media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mapp-feat-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 16, 16, 0.22) 0%, rgba(16, 16, 16, 0) 45%, rgba(16, 16, 16, 0.56) 100%);
+}
+.mapp-badge-tl {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.mapp-badge-tr {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #1B4332;
+  color: #FFFFFF;
+  padding: 3px 7px;
+  border-radius: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.mapp-feat-brand {
+  position: absolute;
+  left: 8px;
+  bottom: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+}
+.mapp-feat-body { padding: 10px 11px 11px; }
+.mapp-feat-title {
+  margin: 0 0 3px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mapp-feat-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.mapp-feat-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mapp-tag-free {
+  font-size: 10px;
+  font-weight: 700;
+  color: #15803D;
+  background: #DCFCE7;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.mapp-price-val {
+  font-family: var(--mono);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #B45309;
+}
+.mapp-price-val small {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Gojek Merchant Brand Strip */
+.mapp-partner-tile {
+  flex: 0 0 154px;
+  scroll-snap-align: start;
+  background: #FFFFFF;
+  border: 1px solid #EAE5DC;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+.mapp-partner-av {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: #FFFFFF;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.mapp-partner-info { min-width: 0; }
+.mapp-partner-info strong {
+  display: block;
+  font-size: 12px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mapp-partner-info small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Agoda Compact Horizontal List Cards */
+.mapp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 16px 14px;
+}
+.mapp-hcard {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  background: #FFFFFF;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid #EAE5DC;
+  box-shadow: 0 2px 10px rgba(28, 25, 23, 0.04);
+  cursor: pointer;
+}
+.mapp-hcard-media {
+  position: relative;
+  min-height: 118px;
+  background: #E2DCD0;
+}
+.mapp-hcard-media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mapp-badge-tr img.ic,
+.mapp-hcard-rate img.ic {
+  width: 11px;
+  height: 11px;
+  object-fit: contain;
+}
+.mapp-hcard-rate {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  background: rgba(27, 67, 50, 0.92);
+  color: #FFFFFF;
+  padding: 2px 6px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.mapp-hcard-body {
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+.mapp-hcard-brand {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--brand);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mapp-hcard-title {
+  margin: 2px 0 3px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mapp-hcard-loc {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.mapp-hcard-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #ECE7DE;
+}
+.mapp-hcard-spec {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Compact Partner Promo Banner (NO APK download inside app) */
+.mapp-partner-cta {
+  margin: 4px 16px 20px;
+  background: #1B4332;
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mapp-partner-cta strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.25;
+  margin-bottom: 3px;
+}
+.mapp-partner-cta small {
+  display: block;
+  font-size: 11.5px;
+  opacity: 0.86;
+  line-height: 1.35;
+}
+.mapp-cta-pill {
+  border: 0;
+  background: #FFFFFF;
+  color: #1B4332;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: none;
+}
+
+/* Mobile Villa Detail (Agoda Style) */
+.mapp-hero-media {
+  position: relative;
+  height: 256px;
+  background: #1C1917;
+  overflow: hidden;
+}
+.mapp-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mapp-float-bar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mapp-float-pill {
+  border: 0;
+  background: rgba(20, 20, 20, 0.62);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mapp-photo-count {
+  position: absolute;
+  right: 12px;
+  bottom: 26px;
+  background: rgba(20, 20, 20, 0.68);
+  color: #FFFFFF;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.mapp-sheet {
+  position: relative;
+  z-index: 2;
+  margin-top: -18px;
+  border-radius: 20px 20px 0 0;
+  background: #F4F2ED;
+  padding: 14px 14px 96px;
+}
+.mapp-card {
+  background: #FFFFFF;
+  border-radius: 15px;
+  border: 1px solid #EAE5DC;
+  padding: 14px;
+  margin-bottom: 11px;
+}
+.mapp-card-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.mapp-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-top: 12px;
+}
+.mapp-spec-box {
+  background: #F7F4EE;
+  border-radius: 10px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.mapp-spec-box strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.mapp-spec-box span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.mapp-sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  background: #FFFFFF;
+  border-top: 1px solid #E2DCD0;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 -8px 24px rgba(20, 26, 24, 0.09);
+}
+
+/* Gojek Segmented Tabs, GoFood Menu & Profile List */
+.mapp-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  background: #E8E3D9;
+  padding: 4px;
+  border-radius: 12px;
+  margin: 0 14px 12px;
+}
+.mapp-seg.cols-2 { grid-template-columns: repeat(2, 1fr); margin: 0 0 14px; }
+.mapp-seg-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  border-radius: 9px;
+  padding: 8px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mapp-seg-btn.active {
+  background: #FFFFFF;
+  color: var(--brand);
+  box-shadow: 0 2px 6px rgba(28, 25, 23, 0.08);
+}
+.mapp-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #F4F2ED;
+  border: 1px solid #E2DCD0;
+  border-radius: 999px;
+  padding: 3px;
+}
+.mapp-step-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.mapp-step-btn.plus {
+  background: var(--brand);
+  color: #FFFFFF;
+}
+.mapp-cart-float {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 90;
+  background: var(--brand);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 0;
+  width: calc(100% - 28px);
+  box-shadow: 0 12px 26px rgba(27, 67, 50, 0.34);
+  cursor: pointer;
+}
+.mapp-menu-list-item {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #F0ECE4;
+  background: transparent;
+  padding: 13px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+.mapp-menu-list-item:last-child { border-bottom: 0; }
+.mapp-menu-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.mapp-menu-ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #F4F2ED;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
 
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -1143,8 +1894,8 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 .vr-phone-statusbar {
   background: #1B4332;
   color: #FFFFFF;
-  height: 30px;
-  padding: 0 20px;
+  height: 34px;
+  padding: 0 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1152,17 +1903,35 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   font-size: 11px;
   font-weight: 600;
   position: relative;
+  transition: background-color 220ms ease;
 }
 .vr-phone-camera {
   width: 12px;
   height: 12px;
   border-radius: 50%;
   background: #0D1411;
-  border: 2px solid #264F3E;
+  border: 2px solid rgba(255, 255, 255, 0.18);
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
 }
+.vr-phone-status-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.vr-phone-mini-reload {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vr-phone-mini-reload:hover { background: rgba(255, 255, 255, 0.24); }
 .vr-phone-topbar {
   background: #1B4332;
   color: #FFFFFF;
@@ -1209,10 +1978,10 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 }
 .vr-phone-bottomnav {
   background: #FFFFFF;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #EAE5DC;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  padding: 7px 6px 9px;
+  padding: 6px 8px 6px;
 }
 .vr-phone-tab {
   border: 0;
@@ -1225,9 +1994,18 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
-  padding: 3px 0;
+  padding: 2px 0;
 }
-.vr-phone-tab.active { color: var(--brand); }
+.vr-phone-tab-pill {
+  width: 48px;
+  height: 26px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  transition: background-color 160ms ease;
+}
+.vr-phone-tab.active { color: var(--brand); font-weight: 700; }
+.vr-phone-tab.active .vr-phone-tab-pill { background: #E3F2EA; }
 .vr-phone-homeind {
   background: #FFFFFF;
   padding: 0 0 7px;
