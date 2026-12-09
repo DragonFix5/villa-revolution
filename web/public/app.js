@@ -847,34 +847,69 @@
   function openMidtransModal(record, midtrans, kind = 'booking', onDone = null) {
     const orderId = record.midtrans_order_id;
     const amount = record.total_amount;
-    const isLive = midtrans && midtrans.mode === 'midtrans_sandbox_live' && midtrans.token;
-    const qrTarget = isLive && midtrans.redirect_url ? midtrans.redirect_url : `MIDTRANS-SANDBOX:${orderId}:${amount}`;
+    const isCoreLive = midtrans && midtrans.mode === 'midtrans_core_live' && midtrans.transaction_id;
+    const isSnapLive = midtrans && midtrans.mode === 'midtrans_sandbox_live' && midtrans.token;
+    const isLive = Boolean(isCoreLive || isSnapLive);
+    const hasVa = Boolean(isCoreLive && midtrans.va_number);
+    const qrPayload = isCoreLive && midtrans.qr_string
+      ? midtrans.qr_string
+      : (isCoreLive && midtrans.va_number
+        ? `MIDTRANS-VA:${midtrans.va_bank}:${midtrans.va_number}:${amount}`
+        : (isLive && midtrans.redirect_url ? midtrans.redirect_url : `MIDTRANS-SANDBOX:${orderId}:${amount}`));
 
     openModal('Pembayaran Midtrans Sandbox', `
       <div class="vr-notice ${isLive ? 'vr-notice-ok' : 'vr-notice-warn'}" style="margin-bottom:16px">
-        <strong>${isLive ? 'Midtrans Sandbox Live Aktif' : 'Mode Pratinjau Midtrans Sandbox'}</strong><br/>
+        <strong>${isCoreLive ? `Midtrans Sandbox Live Aktif (Core API v2 - Merchant ${esc(midtrans.merchant_id || '')})` : (isSnapLive ? 'Midtrans Sandbox Live Aktif' : 'Mode Pratinjau Midtrans Sandbox')}</strong><br/>
         <span style="font-size:12.5px">
-          ${isLive
-            ? 'Transaksi terhubung langsung ke server Midtrans Sandbox. Anda dapat membuka pop-up Snap resmi di bawah.'
-            : 'Kredensial Server Key / Client Key Midtrans Sandbox belum diisi pada .env. Gunakan tombol Callback SHA-512 di bawah untuk menguji alur verifikasi resmi server.'}
+          ${isCoreLive
+            ? 'Tagihan dibuat langsung di server Midtrans Sandbox (api.sandbox.midtrans.com/v2/charge). Anda dapat membayar lewat Simulator Resmi Midtrans lalu klik Cek Status Live, atau uji Callback SHA-512.'
+            : (isSnapLive
+              ? 'Transaksi terhubung langsung ke server Midtrans Sandbox. Anda dapat membuka pop-up Snap resmi di bawah.'
+              : 'Kredensial Server Key / Client Key Midtrans Sandbox belum diisi pada .env. Gunakan tombol Callback SHA-512 di bawah untuk menguji alur verifikasi resmi server.')}
         </span>
       </div>
 
-      <div style="display:grid;grid-template-columns:160px 1fr;gap:18px;align-items:center;margin-bottom:18px">
-        <div style="border:1px solid var(--line);border-radius:10px;padding:8px;background:#FFFFFF">
-          <img src="/api/qr/${encodeURIComponent(qrTarget)}.png" alt="QR Pembayaran Midtrans" style="width:144px;height:144px" />
+      <div style="display:grid;grid-template-columns:168px 1fr;gap:18px;align-items:center;margin-bottom:16px">
+        <div style="border:1px solid var(--line);border-radius:10px;padding:8px;background:#FFFFFF;text-align:center">
+          <img src="/api/qr/${encodeURIComponent(qrPayload)}.png" alt="QR Pembayaran Midtrans" style="width:150px;height:150px;display:block;margin:0 auto" />
+          <div style="font-size:10.5px;color:var(--muted);margin-top:4px">${isCoreLive && midtrans.qr_string ? 'QRIS Resmi Midtrans' : (hasVa ? `VA ${esc(midtrans.va_bank)}` : 'QR Sandbox')}</div>
         </div>
         <div>
           <div style="font-size:12px;color:var(--muted)">Order ID Midtrans</div>
-          <div class="vr-mono" style="font-weight:600;margin-bottom:8px">${esc(orderId)}</div>
+          <div class="vr-mono" style="font-weight:600;margin-bottom:6px;font-size:12.5px;word-break:break-all">${esc(orderId)}</div>
+          ${isCoreLive && midtrans.transaction_id ? `
+            <div style="font-size:12px;color:var(--muted)">Transaction ID Midtrans</div>
+            <div class="vr-mono" style="font-size:11.5px;margin-bottom:6px;word-break:break-all;color:var(--ink-soft)">${esc(midtrans.transaction_id)}</div>
+          ` : ''}
+          ${hasVa ? `
+            <div style="font-size:12px;color:var(--muted)">Nomor Virtual Account (${esc(midtrans.va_bank)})</div>
+            <div class="vr-mono" style="font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:0.04em">${esc(midtrans.va_number)}</div>
+          ` : ''}
           <div style="font-size:12px;color:var(--muted)">Total Tagihan</div>
-          <div class="vr-mono" style="font-size:22px;font-weight:700;color:var(--brand);margin-bottom:8px">${rp(amount)}</div>
+          <div class="vr-mono" style="font-size:21px;font-weight:700;color:var(--brand);margin-bottom:6px">${rp(amount)}</div>
           <div style="font-size:12px;color:var(--accent);font-weight:600" id="pay-countdown">Batas waktu kunci tanggal: 15:00</div>
         </div>
       </div>
 
+      ${isCoreLive && midtrans.qr_url ? `
+        <div style="background:var(--surface-warm);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12px">
+          <div style="color:var(--muted);margin-bottom:4px">QR Code URL untuk Simulator QRIS Midtrans:</div>
+          <div class="vr-mono" style="font-size:11px;word-break:break-all;color:var(--ink-soft)">${esc(midtrans.qr_url)}</div>
+        </div>
+      ` : ''}
+
       <div style="display:flex;flex-direction:column;gap:9px">
-        ${isLive ? `<button type="button" class="vr-btn vr-btn-primary vr-btn-block" id="btn-open-snap">Buka Midtrans Sandbox Snap Pop-up</button>` : ''}
+        ${isCoreLive ? `
+          <div class="vr-grid-2">
+            <a class="vr-btn vr-btn-primary vr-btn-sm" href="${esc(midtrans.simulator_url || 'https://simulator.sandbox.midtrans.com/qris/index')}" target="_blank" rel="noopener">
+              Buka Simulator Midtrans
+            </a>
+            <button type="button" class="vr-btn vr-btn-outline vr-btn-sm" id="btn-sync-live">
+              Cek Status Live Midtrans
+            </button>
+          </div>
+        ` : ''}
+        ${isSnapLive ? `<button type="button" class="vr-btn vr-btn-primary vr-btn-block" id="btn-open-snap">Buka Midtrans Sandbox Snap Pop-up</button>` : ''}
         <button type="button" class="vr-btn ${isLive ? 'vr-btn-outline' : 'vr-btn-primary'} vr-btn-block" id="btn-sim-paid">
           ${ic('check', isLive ? 'dark' : 'white', 'ic-sm')} Simulasi Callback Resmi Midtrans: LUNAS (SHA-512)
         </button>
@@ -894,7 +929,29 @@
       if (el) el.textContent = `Batas waktu kunci tanggal: ${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
     }, 1000);
 
-    if (isLive) {
+    if (isCoreLive) {
+      document.getElementById('btn-sync-live').onclick = async () => {
+        try {
+          const syncRes = await api('POST', `/api/payments/midtrans/sync/${encodeURIComponent(orderId)}`);
+          const st = syncRes.midtrans_status && syncRes.midtrans_status.transaction_status;
+          if (st === 'settlement' || st === 'capture') {
+            toast('Status Midtrans Live terkonfirmasi LUNAS.');
+            closeModal();
+            if (kind === 'booking') {
+              const fresh = await api('GET', `/api/bookings/${encodeURIComponent(record.booking_code)}`);
+              openVoucherModal(fresh.booking);
+            }
+            if (onDone) onDone('paid', syncRes);
+          } else {
+            toast(`Status live di Midtrans saat ini: ${st || 'pending'}. Selesaikan di Simulator Midtrans atau uji Callback SHA-512.`);
+          }
+        } catch (err) {
+          toast(err.message, 'error');
+        }
+      };
+    }
+
+    if (isSnapLive) {
       document.getElementById('btn-open-snap').onclick = async () => {
         const ok = await loadSnapJs(midtrans.snap_js_url, midtrans.client_key);
         if (ok && window.snap) {

@@ -545,7 +545,7 @@ def build_report():
     add_figure(doc, CAP_CHARTS / "diagram_01_architecture_erd.png", "Gambar 7.1 - Arsitektur Sistem Full-Stack, Basis Data Relasional 10 Tabel, dan Integrasi Midtrans Sandbox", width_in=6.3)
 
     add_bullet(doc, "Basis Data Relasional (SQLite WAL - 10 Tabel): ", "Meliputi tabel users, sessions, partners, villas, bookings, template_orders, in_stay_menus, in_stay_requests, reviews, dan payment_callbacks dengan constraint foreign key aktif.")
-    add_bullet(doc, "Integrasi Midtrans Sandbox (Snap & Webhook SHA-512): ", "Backend membaca kredensial MIDTRANS_SERVER_KEY dan MIDTRANS_CLIENT_KEY dari file .env terproteksi (chmod 600). Setiap webhook divalidasi dengan rumus SHA512(order_id + status_code + gross_amount + ServerKey). Sebelum kunci sandbox dimasukkan, sistem menyediakan mode pratinjau callback SHA-512 agar seluruh skenario QA tetap dapat diuji tanpa hambatan, lalu langsung beralih otomatis ke pop-up Midtrans Snap Live begitu kredensial diisi.")
+    add_bullet(doc, "Integrasi Midtrans Sandbox Live (Core API v2 & Webhook SHA-512): ", "Backend membaca kredensial MIDTRANS_SERVER_KEY dan MIDTRANS_CLIENT_KEY dari file .env terproteksi (chmod 600) yang terhubung langsung ke akun Midtrans Sandbox aktif (Merchant ID M928689013). Setiap transaksi booking maupun pembelian paket template membuat tagihan nyata ke https://api.sandbox.midtrans.com/v2/charge untuk memperoleh QRIS EMVCo resmi, nomor Virtual Account (BCA/BNI/BRI), atau tautan GoPay beserta Transaction ID asli. Sinkronisasi status langsung tersedia melalui /v2/{order_id}/status dan setiap callback divalidasi dengan rumus SHA512(order_id + status_code + gross_amount + ServerKey).")
     add_bullet(doc, "Aplikasi Android Native Shell (VillaRevolution.apk): ", "Dikompilasi dengan Kotlin, Android SDK 37, JDK 21, dan Gradle 9.8.2 (ukuran rilis 2,89 MB). Menggunakan header native Botanical Forest (#1B4332), 4 tab navigasi bawah berikon PNG tajam (Jelajah, Pesanan, Menginap, Portal), CookieManager persisten, dukungan pop-up Midtrans, dan layar fallback offline.")
 
     # =========================================================================
@@ -573,7 +573,7 @@ def build_report():
         doc,
         ["Risiko Proyek", "Dampak", "Strategi Mitigasi yang Diterapkan", "Status"],
         [
-            ["Kendala integrasi payment gateway Midtrans", "Tinggi", "Implementasi endpoint Snap + SHA-512 webhook sejak awal dengan mode pratinjau sandbox fallback", "Teratasi"],
+            ["Kendala integrasi payment gateway Midtrans", "Tinggi", "Implementasi langsung Midtrans Core API v2 (/v2/charge, /v2/status) + validasi webhook SHA-512 teruji live pada Merchant M928689013", "Teratasi"],
             ["Double booking saat transaksi bersamaan", "Tinggi", "Pengecekan overlap tanggal di server + kunci sementara 15 menit + auto-expire reaper", "Teratasi"],
             ["Penyalahgunaan bukti transfer palsu / PDF berulang", "Tinggi", "Tolak upload manual (HTTP 403), QR PNG sekali pakai, dan wajib verifikasi KTP oleh pengurus", "Teratasi"],
             ["Scope creep permintaan kustomisasi klien", "Sedang", "Kustomisasi dibatasi lewat panel Pengaturan Template (FR-12) tanpa modifikasi kode", "Terkendali"],
@@ -610,7 +610,7 @@ def build_report():
         (CAP_WEB / "02_web_marketplace_catalog.png", "Gambar 9.1 - Etalase 6 Mitra Resmi dan Katalog Marketplace Multi-Villa (8 Unit Aktif dengan Filter Real-Time)"),
         (CAP_WEB / "03_web_whitelabel_teduh.png", "Gambar 9.2 - Bukti Kustomisasi Template White-Label (Etalase Brand Teduh Villa Ubud dengan Warna #8C3B1A)"),
         (CAP_WEB / "04_web_villa_detail_calendar.png", "Gambar 9.3 - Halaman Detail Villa dengan Galeri Foto Asli dan Kalender Ketersediaan Real-Time (Anti Double Booking)"),
-        (CAP_WEB / "04b_web_midtrans_checkout.png", "Gambar 9.4 - Modal Pembayaran Midtrans Sandbox (QR PNG, Timer Kunci 15 Menit, Uji Callback SHA-512, TC-07-01 & TC-05-03)"),
+        (CAP_WEB / "04b_web_midtrans_checkout.png", "Gambar 9.4 - Modal Pembayaran Midtrans Sandbox Live (Core API v2 - Merchant M928689013, QRIS EMVCo Resmi, Transaction ID Asli, Timer 15 Menit, dan Cek Status Live)"),
         (CAP_WEB / "07_web_evoucher_qr.png", "Gambar 9.5 - E-Voucher Resmi Berisi Kode Booking Unik, Kode Akses In-Stay, dan QR Code PNG Asli"),
         (CAP_WEB / "08_web_instay_active.png", "Gambar 9.6 - Mode Menginap (In-Stay) Aktif dengan Kode LHV7K2 (Info Wi-Fi, Pesan Makanan, dan Status Permintaan)"),
         (CAP_WEB / "05_web_partner_join_plans.png", "Gambar 9.7 - Halaman Onboarding Klien B2B: Paket Template Starter, Pro, Resort + Promosi Gratis di Aplikasi"),
@@ -634,7 +634,7 @@ def build_report():
         "[3] Gizmologi. (2025). Survei Internet Indonesia 2025: Penetrasi Capai 80,66%, Tantangan Ketahanan Digital Masih Besar. https://gizmologi.id/insight/survei-internet-indonesia-2025/",
         "[4] detikJatim. (2025, 15 Oktober). Ini 5 Tips Hindari Penipuan Vila Lewat Medsos yang Lagi Marak di Kota Batu. https://www.detik.com/jatim/berita/d-8162593/ini-5-tips-hindari-penipuan-vila-lewat-medsos-yang-lagi-marak-di-kota-batu",
         "[5] Marchewka, J. T. (2015). Information Technology Project Management: Providing Measurable Organizational Value (5th ed.). Wiley.",
-        "[6] Midtrans Documentation. (2026). Snap API & HTTP Notification Webhook SHA-512 Signature Verification. https://docs.midtrans.com/",
+        "[6] Midtrans Documentation. (2026). Core API v2 & HTTP Notification Webhook SHA-512 Signature Verification. https://docs.midtrans.com/",
     ]
     for ref in refs:
         add_p(doc, ref, size=10, space_after=4)

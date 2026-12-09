@@ -1,6 +1,6 @@
 {
-  "executed_at": "2026-12-09T12:48:37.549Z",
-  "base_url": "http://127.0.0.1:4199",
+  "executed_at": "2026-12-09T13:34:27.232Z",
+  "base_url": "https://villa.dragonsoof.xyz",
   "passed": 18,
   "total": 18,
   "all_passed": true,
@@ -39,7 +39,7 @@
       "id": "FR-05",
       "name": "Booking & kunci tanggal 15 menit + order Midtrans",
       "passed": true,
-      "detail": "code=LH-26ZR-9SEX, order=VR-BK-1796820517258-P738"
+      "detail": "code=LH-26JJ-AU7Z, order=VR-BK-1796823273109-M6UJ"
     },
     {
       "id": "FR-05-DBL",
@@ -75,7 +75,7 @@
       "id": "QR-PNG",
       "name": "Generator QR e-voucher berformat PNG asli (Nol SVG)",
       "passed": true,
-      "detail": "bytes=1703, content-type=image/png"
+      "detail": "bytes=1739, content-type=image/png"
     },
     {
       "id": "FR-09",
@@ -105,7 +105,7 @@
       "id": "B2B-PROMO",
       "name": "Klien beli paket template via Midtrans -> Otomatis tayang promosi gratis di Marketplace",
       "passed": true,
-      "detail": "order=TPL-2026-W9NA, live_villas=1"
+      "detail": "order=TPL-2026-3XUY, live_villas=1"
     },
     {
       "id": "SA-01",

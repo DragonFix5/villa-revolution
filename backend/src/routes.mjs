@@ -230,7 +230,8 @@ export async function handleApi(req, res, urlObj) {
         version: '2.0.0',
         midtrans: {
           configured: cfg.configured,
-          mode: cfg.configured ? (cfg.isProduction ? 'production' : 'sandbox_live') : 'sandbox_preview',
+          mode: cfg.configured ? (cfg.isProduction ? 'production' : 'sandbox_core_live') : 'sandbox_preview',
+          api_type: cfg.configured ? 'core_v2' : 'preview',
           client_key: cfg.configured ? cfg.clientKey : null,
           snap_js_url: cfg.snapJsUrl,
         },
@@ -242,7 +243,7 @@ export async function handleApi(req, res, urlObj) {
     // 2. REAL PNG QR CODE ENDPOINT (ZERO SVG!)
     // -------------------------------------------------------------------------
     if (method === 'GET' && pathname.startsWith('/api/qr/') && pathname.endsWith('.png')) {
-      const code = decodeURIComponent(pathname.slice('/api/qr/'.length, -4)).slice(0, 180);
+      const code = decodeURIComponent(pathname.slice('/api/qr/'.length, -4)).slice(0, 512);
       const pngBuf = await QRCode.toBuffer(code || 'VILLA-REVOLUTION', {
         type: 'png',
         width: 320,

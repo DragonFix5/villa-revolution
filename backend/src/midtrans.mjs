@@ -74,17 +74,17 @@ export function buildPreviewSignature(orderId, statusCode, grossAmount) {
     .digest('hex');
 }
 
-const METHOD_MAP = {
-  qris: ['other_qris', 'gopay'],
-  gopay: ['gopay'],
-  bca_va: ['bca_va'],
-  bni_va: ['bni_va'],
-  bri_va: ['bri_va'],
+const SIMULATOR_URLS = {
+  qris: 'https://simulator.sandbox.midtrans.com/qris/index',
+  gopay: 'https://simulator.sandbox.midtrans.com/gopay/ui/index',
+  bca_va: 'https://simulator.sandbox.midtrans.com/bca/va/index',
+  bni_va: 'https://simulator.sandbox.midtrans.com/bni/va/index',
+  bri_va: 'https://simulator.sandbox.midtrans.com/bri/va/index',
 };
 
 /**
- * Create a genuine Midtrans Sandbox Snap transaction when MIDTRANS_SERVER_KEY is configured,
- * or return clean sandbox_preview metadata while waiting for merchant credentials.
+ * Create a genuine Midtrans Sandbox Core API v2 charge when MIDTRANS_SERVER_KEY is configured,
+ * returning live QRIS EMVCo qr_string / QR URL, GoPay actions, or Bank Virtual Account numbers.
  */
 export async function createSnapTransaction({ orderId, grossAmount, customer, items, paymentMethod }) {
   const cfg = getMidtransConfig();
@@ -100,14 +100,14 @@ export async function createSnapTransaction({ orderId, grossAmount, customer, it
     };
   }
 
-  const enabledPayments = METHOD_MAP[paymentMethod] || ['other_qris', 'gopay', 'bca_va', 'bni_va'];
-  const payload = {
+  const method = String(paymentMethod || 'qris').toLowerCase();
+  const chargeBody = {
     transaction_details: {
       order_id: orderId,
       gross_amount: Math.round(grossAmount),
     },
     customer_details: {
-      first_name: customer.name || 'Tamu Villa',
+      first_name: (customer.name || 'Tamu Villa').slice(0, 60),
       email: customer.email || 'tamu@villarevolution.id',
       phone: customer.phone || '081200000000',
     },
@@ -117,30 +117,40 @@ export async function createSnapTransaction({ orderId, grossAmount, customer, it
       quantity: Math.round(it.quantity || 1),
       name: String(it.name).slice(0, 48),
     })),
-    enabled_payments: enabledPayments,
-    expiry: {
-      unit: 'minutes',
-      duration: 15,
+    custom_expiry: {
+      expiry_duration: 15,
+      unit: 'minute',
     },
   };
 
+  if (method === 'bca_va' || method === 'bni_va' || method === 'bri_va') {
+    chargeBody.payment_type = 'bank_transfer';
+    chargeBody.bank_transfer = { bank: method.replace('_va', '') };
+  } else if (method === 'gopay') {
+    chargeBody.payment_type = 'gopay';
+  } else {
+    chargeBody.payment_type = 'qris';
+    chargeBody.qris = { acquirer: 'gopay' };
+  }
+
   const authHeader = 'Basic ' + Buffer.from(`${cfg.serverKey}:`).toString('base64');
-  const res = await fetch(`${cfg.snapBase}/snap/v1/transactions`, {
+  const res = await fetch(`${cfg.apiBase}/v2/charge`, {
     method: 'POST',
     headers: {
       Accept: 'application/json',
       'Content-Type': 'application/json',
       Authorization: authHeader,
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(chargeBody),
   });
 
   const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.token) {
+  const okCode = String(data.status_code || '');
+  if (!res.ok || (okCode !== '200' && okCode !== '201')) {
     return {
       mode: 'midtrans_error',
       configured: true,
-      error: data.error_messages ? data.error_messages.join('; ') : `Midtrans HTTP ${res.status}`,
+      error: data.status_message || `Midtrans HTTP ${res.status}`,
       token: null,
       redirect_url: null,
       client_key: cfg.clientKey,
@@ -148,11 +158,32 @@ export async function createSnapTransaction({ orderId, grossAmount, customer, it
     };
   }
 
+  const actions = Array.isArray(data.actions) ? data.actions : [];
+  const qrV2 = actions.find((a) => a.name === 'generate-qr-code-v2');
+  const qrV1 = actions.find((a) => a.name === 'generate-qr-code');
+  const deeplink = actions.find((a) => a.name === 'deeplink-redirect');
+  const vaList = Array.isArray(data.va_numbers) ? data.va_numbers : [];
+  const vaEntry = vaList[0] || null;
+  const simulatorUrl = SIMULATOR_URLS[method] || SIMULATOR_URLS.qris;
+
   return {
-    mode: 'midtrans_sandbox_live',
+    mode: 'midtrans_core_live',
     configured: true,
-    token: data.token,
-    redirect_url: data.redirect_url || null,
+    api_type: 'core_v2',
+    transaction_id: data.transaction_id || null,
+    merchant_id: data.merchant_id || null,
+    payment_type: data.payment_type || method,
+    transaction_status: data.transaction_status || 'pending',
+    expiry_time: data.expiry_time || null,
+    qr_string: data.qr_string || null,
+    qr_url: (qrV1 && qrV1.url) || (qrV2 && qrV2.url) || null,
+    qr_url_v2: (qrV2 && qrV2.url) || null,
+    deeplink_url: (deeplink && deeplink.url) || null,
+    va_number: vaEntry ? vaEntry.va_number : null,
+    va_bank: vaEntry ? String(vaEntry.bank || '').toUpperCase() : null,
+    simulator_url: simulatorUrl,
+    token: data.transaction_id || null,
+    redirect_url: (qrV1 && qrV1.url) || simulatorUrl,
     client_key: cfg.clientKey,
     snap_js_url: cfg.snapJsUrl,
   };
