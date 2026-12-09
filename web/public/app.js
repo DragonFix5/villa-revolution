@@ -11,6 +11,9 @@
     filters: { q: '', city: 'semua', max_price: '', min_capacity: '', facility: '' },
     adminTab: 'overview',
     superTab: 'overview',
+    demoMode: 'phone', // 'phone' | 'split'
+    demoPhonePath: '/',
+    demoWebPath: '/admin',
     instaySession: null,
     instayCart: {},
     calMonth: { year: 2026, month: 11 }, // 0-indexed: 11 = Desember 2026
@@ -2142,6 +2145,254 @@
   }
 
   // ---------------------------------------------------------------------------
+  // INTERACTIVE PHONE & PROJECTOR DEMO WORKBENCH (/demo)
+  // ---------------------------------------------------------------------------
+  function renderPhoneDemo() {
+    resetBrandTheme();
+    const root = document.getElementById('app-root');
+    const isSplit = STATE.demoMode === 'split';
+    const apkUrl = `${window.location.origin}/downloads/VillaRevolution.apk`;
+
+    const scenarios = [
+      { id: 'home', path: '/', tab: 'home', title: '1. Katalog Marketplace Multi-Mitra', sub: '6 brand mitra resmi, 8 unit villa aktif, filter real-time' },
+      { id: 'teduh', path: '/v/teduh-ubud', tab: 'home', title: '2. Etalase White-Label (Teduh Ubud)', sub: 'Tema khusus #8C3B1A tanpa ubah kode program (FR-12)' },
+      { id: 'detail', path: '/villa/lembayung-deluxe-3br', tab: 'home', title: '3. Detail Villa & Checkout Midtrans Live', sub: 'Kalender real-time, kunci 15 menit, QRIS Core API v2' },
+      { id: 'instay', path: '/instay', tab: 'instay', title: '4. Mode Menginap In-Stay (LHV7K2)', sub: 'Info Wi-Fi, pesan makanan & office boy ke Dashboard Admin' },
+      { id: 'staff', path: '/staff', tab: 'portal', title: '5. Portal Check-in Pengurus (FR-09)', sub: 'Validasi kode LMB-26X7-Q4K9 + ceklis KTP wajib' },
+      { id: 'partner', path: '/partner-join', tab: 'home', title: '6. Beli Template B2B + Promosi Gratis', sub: 'Paket Starter/Pro/Resort langsung tayang di katalog' },
+    ];
+
+    const phoneTabs = [
+      { id: 'home', path: '/', label: 'Jelajah', icon: 'home' },
+      { id: 'account', path: '/account', label: 'Pesanan', icon: 'calendar' },
+      { id: 'instay', path: '/instay', label: 'Menginap', icon: 'key' },
+      { id: 'portal', path: '/login', label: 'Portal', icon: 'users' },
+    ];
+
+    const webTabs = [
+      { path: '/admin', label: 'Admin Mitra' },
+      { path: '/staff', label: 'Check-in Pengurus' },
+      { path: '/superadmin', label: 'Super Admin & Keuangan' },
+      { path: '/', label: 'Web Marketplace' },
+    ];
+
+    const phoneSrc = STATE.demoPhonePath.includes('?')
+      ? `${STATE.demoPhonePath}&client=android`
+      : `${STATE.demoPhonePath}?client=android`;
+
+    const phoneMarkup = `
+      <div class="vr-phone-center">
+        <div class="vr-phone-bezel">
+          <div class="vr-phone-screen">
+            <div class="vr-phone-statusbar">
+              <span>09:41</span>
+              <span class="vr-phone-camera" aria-hidden="true"></span>
+              <span>5G 100%</span>
+            </div>
+            <div class="vr-phone-topbar">
+              <div class="vr-phone-topbrand">
+                <span class="vr-phone-topmono">VR</span>
+                <div>
+                  <strong style="display:block;font-size:13px;line-height:1.15">Villa Revolution</strong>
+                  <small style="display:block;font-size:10px;opacity:0.82">Aplikasi Android (Live API)</small>
+                </div>
+              </div>
+              <button type="button" class="vr-phone-reload" id="demo-phone-reload">Muat Ulang</button>
+            </div>
+            <iframe class="vr-phone-iframe" id="demo-phone-frame" src="${esc(phoneSrc)}" title="Simulasi Live Aplikasi Android Villa Revolution"></iframe>
+            <div class="vr-phone-bottomnav">
+              ${phoneTabs.map((t) => {
+                const act = (t.path === STATE.demoPhonePath) || (t.id === 'home' && (STATE.demoPhonePath.startsWith('/v/') || STATE.demoPhonePath.startsWith('/villa/')));
+                return `
+                  <button type="button" class="vr-phone-tab ${act ? 'active' : ''}" data-phone-nav="${t.path}">
+                    ${ic(t.icon, act ? 'brand' : 'dark', 'ic-sm')}
+                    <span>${t.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="vr-phone-homeind"><span></span></div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const controlsMarkup = `
+      <div class="vr-demo-controls">
+        <div class="vr-panel" style="padding:18px">
+          <div class="vr-eyebrow vr-eyebrow-dark" style="margin-bottom:6px">KONTROL DEMO PRESENTASI</div>
+          <h3 style="font-family:var(--serif);margin:0 0 12px;font-size:19px">Skenario 1-Klik pada Layar HP</h3>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${scenarios.map((s) => `
+              <button type="button" class="vr-demo-scenario-btn ${STATE.demoPhonePath === s.path ? 'active' : ''}" data-phone-nav="${s.path}">
+                <span>
+                  ${esc(s.title)}
+                  <small>${esc(s.sub)}</small>
+                </span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="vr-panel" style="padding:16px 18px">
+          <div class="vr-eyebrow vr-eyebrow-dark" style="margin-bottom:6px">AKUN &amp; KODE DEMO CEPAT</div>
+          <div class="vr-cred-row">
+            <div><strong>Tamu</strong><br/><span class="vr-mono" style="font-size:11px;color:var(--muted)">rina.tamu@villarevolution.id / Tamu1234!</span></div>
+            <button type="button" class="vr-cred-copy" data-copy="rina.tamu@villarevolution.id">Salin Email</button>
+          </div>
+          <div class="vr-cred-row">
+            <div><strong>Admin Mitra</strong><br/><span class="vr-mono" style="font-size:11px;color:var(--muted)">admin@lembayunghill.id / Admin1234!</span></div>
+            <button type="button" class="vr-cred-copy" data-copy="admin@lembayunghill.id">Salin Email</button>
+          </div>
+          <div class="vr-cred-row">
+            <div><strong>Pengurus Check-in</strong><br/><span class="vr-mono" style="font-size:11px;color:var(--muted)">pengurus@lembayunghill.id / Staff1234!</span></div>
+            <button type="button" class="vr-cred-copy" data-copy="LMB-26X7-Q4K9">Salin Kode</button>
+          </div>
+          <div class="vr-cred-row">
+            <div><strong>Kode Mode Menginap</strong><br/><span class="vr-mono" style="font-size:11.5px;color:var(--brand);font-weight:700">LHV7K2</span></div>
+            <button type="button" class="vr-cred-copy" data-copy="LHV7K2">Salin Kode</button>
+          </div>
+        </div>
+
+        <div class="vr-panel" style="padding:16px 18px;display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center">
+          <div style="border:1px solid var(--line);border-radius:10px;padding:6px;background:#FFFFFF">
+            <img src="/api/qr/${encodeURIComponent(apkUrl)}.png" alt="QR Unduh VillaRevolution.apk" style="width:90px;height:90px;display:block" />
+          </div>
+          <div>
+            <strong style="display:block;font-size:13.5px;margin-bottom:4px">Pasang APK Asli di HP</strong>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Scan QR atau unduh langsung file rilis Kotlin (2,89 MB).</div>
+            <a class="vr-btn vr-btn-primary vr-btn-sm" href="/downloads/VillaRevolution.apk">
+              ${ic('download', 'white', 'ic-sm')} Unduh APK (2,89 MB)
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const splitWebMarkup = `
+      <div class="vr-demo-webframe-shell">
+        <div class="vr-demo-webbar">
+          <div class="vr-demo-webtabs">
+            ${webTabs.map((w) => `
+              <button type="button" class="vr-demo-webtab ${STATE.demoWebPath === w.path ? 'active' : ''}" data-web-nav="${w.path}">
+                ${esc(w.label)}
+              </button>
+            `).join('')}
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="vr-mono" style="font-size:11px;color:#A8A095" id="demo-web-url">villa.dragonsoof.xyz${esc(STATE.demoWebPath)}</span>
+            <button type="button" class="vr-phone-reload" id="demo-web-reload">Segarkan Web</button>
+          </div>
+        </div>
+        <iframe class="vr-demo-webiframe" id="demo-web-frame" src="${esc(STATE.demoWebPath)}" title="Portal Web Admin Villa Revolution"></iframe>
+      </div>
+    `;
+
+    root.innerHTML = `
+      <section class="vr-demo-sec" id="demo-stage-root">
+        <div class="vr-wrap">
+          <div class="vr-demo-head">
+            <div>
+              <div class="vr-eyebrow vr-eyebrow-dark">LIVE PROJECTOR WORKBENCH (TANPA EMULATOR)</div>
+              <h1 style="font-family:var(--serif);font-size:30px;margin:4px 0 4px">Demonstrasi Aplikasi Android di Layar PC</h1>
+              <p style="margin:0;color:var(--muted);font-size:14px">
+                Seluruh interaksi di dalam bingkai ponsel terhubung langsung ke REST API produksi, basis data SQLite WAL, dan Midtrans Sandbox Core API v2.
+              </p>
+            </div>
+            <div class="vr-demo-toolbar">
+              <button type="button" class="vr-btn ${!isSplit ? 'vr-btn-primary' : 'vr-btn-outline'} vr-btn-sm" id="btn-demo-single">
+                ${ic('phone', !isSplit ? 'white' : 'dark', 'ic-sm')} Mode HP + Panel Skenario
+              </button>
+              <button type="button" class="vr-btn ${isSplit ? 'vr-btn-primary' : 'vr-btn-outline'} vr-btn-sm" id="btn-demo-split">
+                ${ic('sliders', isSplit ? 'white' : 'dark', 'ic-sm')} Mode Split: HP + Web Admin
+              </button>
+              <button type="button" class="vr-btn vr-btn-outline vr-btn-sm" id="btn-demo-fullscreen">
+                Layar Penuh Proyektor
+              </button>
+            </div>
+          </div>
+
+          <div class="vr-demo-stage ${isSplit ? 'split-mode' : ''}">
+            ${isSplit ? `${phoneMarkup}${splitWebMarkup}` : `${controlsMarkup}${phoneMarkup}`}
+          </div>
+        </div>
+      </section>
+    `;
+
+    function navigatePhone(targetPath) {
+      STATE.demoPhonePath = targetPath;
+      const frame = document.getElementById('demo-phone-frame');
+      if (frame) {
+        try {
+          if (frame.contentWindow && typeof frame.contentWindow.vrNavigate === 'function') {
+            frame.contentWindow.vrNavigate(targetPath);
+          } else {
+            frame.src = targetPath.includes('?') ? `${targetPath}&client=android` : `${targetPath}?client=android`;
+          }
+        } catch {
+          frame.src = targetPath.includes('?') ? `${targetPath}&client=android` : `${targetPath}?client=android`;
+        }
+      }
+      root.querySelectorAll('[data-phone-nav]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-phone-nav') === targetPath);
+      });
+    }
+
+    root.querySelectorAll('[data-phone-nav]').forEach((b) => {
+      b.onclick = () => navigatePhone(b.getAttribute('data-phone-nav'));
+    });
+
+    const btnReloadPhone = document.getElementById('demo-phone-reload');
+    if (btnReloadPhone) {
+      btnReloadPhone.onclick = () => {
+        const frame = document.getElementById('demo-phone-frame');
+        if (frame) frame.src = frame.src;
+        toast('Layar aplikasi HP dimuat ulang.');
+      };
+    }
+
+    root.querySelectorAll('[data-web-nav]').forEach((b) => {
+      b.onclick = () => {
+        const target = b.getAttribute('data-web-nav');
+        STATE.demoWebPath = target;
+        const wf = document.getElementById('demo-web-frame');
+        if (wf) wf.src = target;
+        const urlEl = document.getElementById('demo-web-url');
+        if (urlEl) urlEl.textContent = `villa.dragonsoof.xyz${target}`;
+        root.querySelectorAll('[data-web-nav]').forEach((x) => x.classList.toggle('active', x.getAttribute('data-web-nav') === target));
+      };
+    });
+
+    const btnReloadWeb = document.getElementById('demo-web-reload');
+    if (btnReloadWeb) {
+      btnReloadWeb.onclick = () => {
+        const wf = document.getElementById('demo-web-frame');
+        if (wf) wf.src = wf.src;
+        toast('Panel Web disegarkan dari database live.');
+      };
+    }
+
+    document.getElementById('btn-demo-single').onclick = () => { STATE.demoMode = 'phone'; renderPhoneDemo(); };
+    document.getElementById('btn-demo-split').onclick = () => { STATE.demoMode = 'split'; renderPhoneDemo(); };
+    document.getElementById('btn-demo-fullscreen').onclick = () => {
+      const stage = document.getElementById('demo-stage-root');
+      if (!document.fullscreenElement) {
+        if (stage && stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    };
+
+    root.querySelectorAll('[data-copy]').forEach((b) => {
+      b.onclick = () => {
+        const val = b.getAttribute('data-copy');
+        if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
+        toast(`Tersalin: ${val}`);
+      };
+    });
+  }
+
+  // ---------------------------------------------------------------------------
   // ROUTER & BOOTSTRAP
   // ---------------------------------------------------------------------------
   async function route() {
@@ -2149,6 +2400,7 @@
     try {
       renderNav();
       if (p === '/' || p === '') return await renderMarketplace();
+      if (p === '/demo' || p === '/android') return renderPhoneDemo();
       if (p.startsWith('/v/')) return await renderPartnerStorefront(decodeURIComponent(p.slice(3)));
       if (p.startsWith('/villa/')) return await renderVillaDetail(decodeURIComponent(p.slice(7)));
       if (p === '/instay') return await renderInStay();

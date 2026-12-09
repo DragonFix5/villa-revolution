@@ -1052,9 +1052,262 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; colo
 .vr-notice-ok { background: var(--brand-soft); border-color: #B7D6C5; color: var(--brand-dark); }
 .vr-notice-warn { background: var(--accent-soft); border-color: #F3CFA3; color: #7C2D12; }
 
+/* Interactive Phone & Projector Demo Workbench (/demo) */
+.vr-demo-sec {
+  padding: 26px 0 56px;
+}
+.vr-demo-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.vr-demo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vr-demo-stage {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.vr-demo-stage.split-mode {
+  grid-template-columns: 396px minmax(0, 1fr);
+  gap: 22px;
+}
+.vr-demo-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.vr-demo-scenario-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
+}
+.vr-demo-scenario-btn:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  transform: translateX(2px);
+}
+.vr-demo-scenario-btn.active {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #FFFFFF;
+}
+.vr-demo-scenario-btn small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.78;
+}
+.vr-phone-center {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.vr-phone-bezel {
+  width: 392px;
+  background: #141715;
+  border-radius: 44px;
+  padding: 12px;
+  box-shadow: 0 28px 64px rgba(20, 26, 24, 0.24), 0 0 0 2px #2D3330 inset;
+}
+.vr-phone-screen {
+  background: var(--bg);
+  border-radius: 34px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 756px;
+}
+.vr-phone-statusbar {
+  background: #1B4332;
+  color: #FFFFFF;
+  height: 30px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  position: relative;
+}
+.vr-phone-camera {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0D1411;
+  border: 2px solid #264F3E;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.vr-phone-topbar {
+  background: #1B4332;
+  color: #FFFFFF;
+  padding: 8px 14px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.vr-phone-topbrand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.vr-phone-topmono {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #275E47;
+  color: #FFFFFF;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.vr-phone-reload {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vr-phone-reload:hover { background: rgba(255, 255, 255, 0.2); }
+.vr-phone-iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: var(--bg);
+}
+.vr-phone-bottomnav {
+  background: #FFFFFF;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 7px 6px 9px;
+}
+.vr-phone-tab {
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 3px 0;
+}
+.vr-phone-tab.active { color: var(--brand); }
+.vr-phone-homeind {
+  background: #FFFFFF;
+  padding: 0 0 7px;
+  display: flex;
+  justify-content: center;
+}
+.vr-phone-homeind span {
+  width: 116px;
+  height: 4px;
+  border-radius: 999px;
+  background: #D6D0C4;
+}
+.vr-demo-webframe-shell {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  height: 780px;
+}
+.vr-demo-webbar {
+  background: #1C1917;
+  color: #E7E5E4;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.vr-demo-webtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vr-demo-webtab {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #E7E5E4;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vr-demo-webtab.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #FFFFFF;
+}
+.vr-demo-webiframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: var(--bg);
+}
+.vr-cred-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 12px;
+}
+.vr-cred-row:last-child { border-bottom: 0; }
+.vr-cred-copy {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink-2);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vr-cred-copy:hover { border-color: var(--brand); color: var(--brand); }
+
 /* Responsive */
 @media (max-width: 1024px) {
-  .vr-hero-grid, .vr-detail-layout, .vr-dash-layout { grid-template-columns: 1fr; }
+  .vr-hero-grid, .vr-detail-layout, .vr-dash-layout, .vr-demo-stage, .vr-demo-stage.split-mode { grid-template-columns: 1fr; }
   .vr-villa-grid, .vr-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vr-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vr-partner-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
