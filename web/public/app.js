@@ -2148,7 +2148,7 @@
   // INTERACTIVE PHONE & PROJECTOR DEMO WORKBENCH (/demo)
   // ---------------------------------------------------------------------------
   function renderPhoneDemo() {
-    resetBrandTheme();
+    setBrandTheme('#1B4332', 'VR', 'Villa Revolution', 'Demo Interaktif Aplikasi Android & Proyektor');
     const root = document.getElementById('app-root');
     const isSplit = STATE.demoMode === 'split';
     const apkUrl = `${window.location.origin}/downloads/VillaRevolution.apk`;
