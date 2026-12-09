@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B4332" />
+  <title>Villa Revolution - Platform Booking Villa &amp; Template White-Label</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="js">
+  <header class="vr-nav" id="main-nav">
+    <div class="vr-wrap vr-nav-inner">
+      <a class="vr-brand" href="/" data-nav="/">
+        <span class="vr-monogram" id="nav-monogram">VR</span>
+        <span class="vr-brand-copy">
+          <strong id="nav-brand-name">Villa Revolution</strong>
+          <small id="nav-brand-sub">Katalog Villa Resmi &amp; Template Mitra</small>
+        </span>
+      </a>
+
+      <nav class="vr-nav-links" aria-label="Navigasi Utama">
+        <a href="/" data-nav="/" class="vr-nav-link">Jelajah Villa</a>
+        <a href="/instay" data-nav="/instay" class="vr-nav-link">Mode Menginap</a>
+        <a href="/partner-join" data-nav="/partner-join" class="vr-nav-link">Untuk Pemilik Villa</a>
+        <a href="/downloads/VillaRevolution.apk" class="vr-nav-link vr-apk-link" id="nav-apk-link">Aplikasi Android</a>
+      </nav>
+
+      <div class="vr-nav-actions" id="nav-actions">
+        <button type="button" class="vr-btn vr-btn-ghost" data-nav="/login">Masuk</button>
+        <button type="button" class="vr-btn vr-btn-primary" data-nav="/partner-join">Daftarkan Villa</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root" class="vr-main"></main>
+
+  <footer class="vr-footer" id="main-footer">
+    <div class="vr-wrap vr-footer-grid">
+      <div class="vr-footer-brand">
+        <div class="vr-brand">
+          <span class="vr-monogram">VR</span>
+          <span class="vr-brand-copy">
+            <strong>Villa Revolution</strong>
+            <small>Kelompok KonfirmasiPembayaran - IF350-2611-B</small>
+          </span>
+        </div>
+        <p class="vr-footer-desc">
+          Produk sistem booking villa berbasis template white-label. Setiap mitra pemilik villa memperoleh halaman booking berbrand sendiri, dashboard admin operasional, integrasi Midtrans QRIS otomatis, serta promosi gratis di aplikasi marketplace Villa Revolution.
+        </p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="/" data-nav="/">Katalog Marketplace Villa</a></li>
+          <li><a href="/instay" data-nav="/instay">Akses Mode Menginap</a></li>
+          <li><a href="/partner-join" data-nav="/partner-join">Paket Template Pemilik Villa</a></li>
+          <li><a href="/downloads/VillaRevolution.apk">Unduh Aplikasi Android (APK)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Portal Peran</h4>
+        <ul>
+          <li><a href="/login" data-nav="/login">Masuk Akun Tamu</a></li>
+          <li><a href="/admin" data-nav="/admin">Dashboard Admin Mitra</a></li>
+          <li><a href="/staff" data-nav="/staff">Portal Check-in Pengurus</a></li>
+          <li><a href="/superadmin" data-nav="/superadmin">Konsol Super Admin &amp; Keuangan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Jaminan Transaksi</h4>
+        <ul>
+          <li>Pembayaran terverifikasi Midtrans Sandbox</li>
+          <li>Kunci tanggal otomatis 15 menit (anti double booking)</li>
+          <li>E-Voucher QR sekali pakai + verifikasi KTP</li>
+          <li>0% komisi booking bagi pemilik villa</li>
+        </ul>
+      </div>
+    </div>
+    <div class="vr-wrap vr-footer-bottom">
+      <span>2026 Villa Revolution - Proyek Akhir Software Engineering &amp; Manajemen Proyek UMN</span>
+      <span id="footer-midtrans-badge" class="vr-mono">Status Payment Gateway: Memuat...</span>
+    </div>
+  </footer>
+
+  <div id="modal-root" class="vr-modal-backdrop hidden" aria-hidden="true"></div>
+  <div id="toast-root" class="vr-toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

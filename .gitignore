@@ -1,0 +1,13 @@
+node_modules/
+backend/data/*.db*
+backend/.env
+.env
+android-app/.gradle/
+android-app/app/build/
+android-app/build/
+android-app/local.properties
+captures/pptx_media/
+captures/slides_preview/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,117 @@
+{
+  "executed_at": "2026-12-09T12:48:37.549Z",
+  "base_url": "http://127.0.0.1:4199",
+  "passed": 18,
+  "total": 18,
+  "all_passed": true,
+  "cases": [
+    {
+      "id": "SYS-01",
+      "name": "Health & DB Initialization",
+      "passed": true,
+      "detail": "villas=8, partners=6"
+    },
+    {
+      "id": "TC-01-03",
+      "name": "Login gagal menampilkan pesan error umum (401)",
+      "passed": true,
+      "detail": "HTTP 401: Email atau kata sandi tidak sesuai. Silakan periksa kembali."
+    },
+    {
+      "id": "FR-01",
+      "name": "Login multi-role (Guest, Partner Admin, Staff, Super Admin)",
+      "passed": true,
+      "detail": "4 role sessions issued"
+    },
+    {
+      "id": "NFR-01",
+      "name": "Pembatasan akses role (Guest ditolak ke Dashboard Admin)",
+      "passed": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "id": "FR-03",
+      "name": "Marketplace multi-mitra & filter kota/kapasitas",
+      "passed": true,
+      "detail": "Bali villas=3"
+    },
+    {
+      "id": "FR-05",
+      "name": "Booking & kunci tanggal 15 menit + order Midtrans",
+      "passed": true,
+      "detail": "code=LH-26ZR-9SEX, order=VR-BK-1796820517258-P738"
+    },
+    {
+      "id": "FR-05-DBL",
+      "name": "Pencegahan double booking pada tanggal terkunci",
+      "passed": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "id": "TC-07-01",
+      "name": "Upload bukti transfer manual ditolak sistem (NFR-05)",
+      "passed": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "id": "NFR-05-SIG",
+      "name": "Webhook Midtrans menolak signature SHA-512 palsu",
+      "passed": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "id": "FR-07",
+      "name": "Callback Midtrans terverifikasi SHA-512 mengubah status ke Lunas",
+      "passed": true,
+      "detail": "status=Lunas"
+    },
+    {
+      "id": "TC-05-03",
+      "name": "Pembayaran kedaluwarsa mengubah status jadi Batal & melepas tanggal",
+      "passed": true,
+      "detail": "status=Batal"
+    },
+    {
+      "id": "QR-PNG",
+      "name": "Generator QR e-voucher berformat PNG asli (Nol SVG)",
+      "passed": true,
+      "detail": "bytes=1703, content-type=image/png"
+    },
+    {
+      "id": "FR-09",
+      "name": "Verifikasi check-in wajib KTP & menolak pemakaian ulang kode (TC-07-03)",
+      "passed": true,
+      "detail": "noKtp=400, ok=200, reuse=409"
+    },
+    {
+      "id": "TC-10-02",
+      "name": "Ulasan hanya terbuka setelah status Selesai & 1x per booking",
+      "passed": true,
+      "detail": "early=400, checkout=200, review=201"
+    },
+    {
+      "id": "INSTAY-01",
+      "name": "Mode Menginap (LHV7K2) & kirim permintaan ke Dashboard Admin",
+      "passed": true,
+      "detail": "menus=6, req_id=3"
+    },
+    {
+      "id": "FR-02-DEL",
+      "name": "Villa dengan booking aktif tidak dapat dihapus (409)",
+      "passed": true,
+      "detail": "HTTP 409"
+    },
+    {
+      "id": "B2B-PROMO",
+      "name": "Klien beli paket template via Midtrans -> Otomatis tayang promosi gratis di Marketplace",
+      "passed": true,
+      "detail": "order=TPL-2026-W9NA, live_villas=1"
+    },
+    {
+      "id": "SA-01",
+      "name": "Dashboard Super Admin (Mitra, Pendapatan SaaS, Model Balik Modal)",
+      "passed": true,
+      "detail": "partners=7, saas_rev=35650000"
+    }
+  ]
+}

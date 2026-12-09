@@ -1,0 +1,13 @@
+{
+  "name": "villa-revolution-backend",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Villa Revolution SaaS Template & Multi-Villa Marketplace API with Midtrans Sandbox",
+  "scripts": {
+    "start": "node src/server.mjs"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

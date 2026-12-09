@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Villa Revolution</string>
+  <string name="app_subtitle">Katalog Villa Resmi &amp; Mode Menginap</string>
+  <string name="tab_explore">Jelajah</string>
+  <string name="tab_orders">Pesanan</string>
+  <string name="tab_instay">Menginap</string>
+  <string name="tab_account">Portal</string>
+  <string name="offline_title">Koneksi Terputus</string>
+  <string name="offline_desc">Periksa sambungan internet perangkat Anda lalu tekan Muat Ulang untuk terhubung kembali ke server Villa Revolution.</string>
+  <string name="retry_btn">Muat Ulang</string>
+</resources>
