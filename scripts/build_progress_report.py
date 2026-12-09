@@ -401,14 +401,16 @@ def build_report():
         font_size=9.0,
     )
 
-    add_h2(doc, "5.1 Bukti Pelacakan Proyek pada Jira Software")
+    add_h2(doc, "5.1 Bukti Pelacakan Proyek Terbaru pada Jira Software")
     add_p(
         doc,
-        "Seluruh epic (VR-17 hingga VR-23) dan rincian task Sprint 1 sampai Sprint 8 dikelola menggunakan Jira Software. Gambar berikut menampilkan baseline Jira Timeline (Gantt Chart) dan struktur Sprint Backlog yang telah disusun tim."
+        "Seluruh epic (VR-17 hingga VR-23) dan rincian task Sprint 1 sampai Sprint 8 telah diperbarui secara aktif pada papan Jira Software resmi proyek di https://dragonfixd.atlassian.net/jira/software/projects/VR/boards/1. Status terbaru mencatat 108 work item (termasuk 5 task pengembangan lanjutan VR-204 s.d. VR-208 untuk Marketplace B2B, Midtrans Core API v2, Mode Menginap, build VillaRevolution.apk, dan model balik modal Rp 150,7 juta), dengan 105 item berstatus Done, 3 item berstatus In Progress (Epic 7.0, 7.5 Presentasi, dan 7.6 Serah Terima), serta 0 item tersisa di To Do."
     )
-    add_figure(doc, AUDIT_DIR / "pdf_page_14.png", "Gambar 5.1 - Gantt Chart Proyek Villa Revolution pada Jira Timeline (Epic VR-17 s.d. VR-23)", width_in=6.2)
-    add_figure(doc, AUDIT_DIR / "pdf_page_15.png", "Gambar 5.2 - Implementasi Sprint Backlog pada Jira Software (Sprint 1 - Sprint 3)", width_in=6.2)
-    add_figure(doc, AUDIT_DIR / "pdf_page_16.png", "Gambar 5.3 - Implementasi Sprint Backlog pada Jira Software (Sprint 4 - Sprint 8)", width_in=6.2)
+    CAP_JIRA = ROOT / "captures" / "jira"
+    add_figure(doc, CAP_JIRA / "jira_01_timeline.png", "Gambar 5.1 - Jira Timeline (Gantt Chart) Terbaru: Seluruh Epic VR-17 s.d. VR-22 Done & Epic VR-23 Terpantau dengan Assignee Tim", width_in=6.2)
+    add_figure(doc, CAP_JIRA / "jira_02_board_sprint8.png", "Gambar 5.2 - Active Sprint 8 Board pada Jira Software (To Do: 0, In Progress: 2, Done: 9 dengan Story Points & Label Epic)", width_in=6.2)
+    add_figure(doc, CAP_JIRA / "jira_03_backlog_sprint8.png", "Gambar 5.3 - Sprint 8 Backlog Terbaru Memuat VR-178 s.d. VR-183 dan 5 Task Pengembangan Final VR-204 s.d. VR-208 (47 SP Done, 10 SP In Progress)", width_in=6.2)
+    add_figure(doc, CAP_JIRA / "jira_04_summary.png", "Gambar 5.4 - Ringkasan Progres (Jira Summary) Menampilkan Grafik Status Penyelesaian dan Aktivitas Terbaru Proyek VR", width_in=6.2)
 
     # =========================================================================
     # BAB 6: DETAILED FINANCIAL MODEL, BUDGET & PAYBACK PERIOD

@@ -1,5 +1,5 @@
+GitHub: https://github.com/DragonFix5/villa-revolution
+Canva: https://canva.link/oj0j7csyzm1awcd
+Jira: https://dragonfixd.atlassian.net/jira/software/projects/VR/boards/1
 Live Web App: https://villa.dragonsoof.xyz
 Android APK Download: https://villa.dragonsoof.xyz/downloads/VillaRevolution.apk
-Canva: [IMPORT deliverables/Slides.pptx KE CANVA 1:1 TANPA CANVA AI LALU ISI LINK DI SINI]
-GitHub: [SIAP DIISI SETELAH PUSH REPO GITHUB]
-Jira: [SIAP DIISI SETELAH LOGIN & UPDATE PAPAN JIRA]
