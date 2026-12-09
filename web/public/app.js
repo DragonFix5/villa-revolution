@@ -185,11 +185,66 @@
 
   function renderNav() {
     const actions = document.getElementById('nav-actions');
+    const linksEl = document.getElementById('nav-links');
+    const brandLink = document.getElementById('nav-brand-link');
     const curPath = window.location.pathname;
-    document.querySelectorAll('.vr-nav-link').forEach((a) => {
-      const target = a.getAttribute('data-nav');
-      if (target) a.classList.toggle('active', target === curPath);
-    });
+    const role = STATE.user ? STATE.user.role : 'guest';
+    const isDemoPage = curPath === '/demo' || curPath === '/android';
+    const isRoleLocked = Boolean(STATE.user && role !== 'guest' && !isDemoPage);
+
+    document.body.classList.toggle('role-locked', isRoleLocked);
+
+    if (brandLink) {
+      const homeTarget = isRoleLocked ? rolePortalPath(role) : '/';
+      brandLink.setAttribute('href', homeTarget);
+      brandLink.setAttribute('data-nav', homeTarget);
+    }
+
+    if (linksEl) {
+      if (isRoleLocked && role === 'partner_admin') {
+        const pSlug = STATE.partner?.slug;
+        linksEl.innerHTML = `
+          <button type="button" class="vr-nav-link ${curPath === '/admin' && STATE.adminTab === 'overview' ? 'active' : ''}" data-wtab="admin:overview" style="border:0;background:transparent;cursor:pointer">Ringkasan</button>
+          <button type="button" class="vr-nav-link ${curPath === '/admin' && STATE.adminTab === 'villas' ? 'active' : ''}" data-wtab="admin:villas" style="border:0;background:transparent;cursor:pointer">Unit Villa</button>
+          <button type="button" class="vr-nav-link ${curPath === '/admin' && STATE.adminTab === 'instay' ? 'active' : ''}" data-wtab="admin:instay" style="border:0;background:transparent;cursor:pointer">Layanan Menginap</button>
+          <button type="button" class="vr-nav-link ${curPath === '/admin' && STATE.adminTab === 'template' ? 'active' : ''}" data-wtab="admin:template" style="border:0;background:transparent;cursor:pointer">Template Brand</button>
+          ${pSlug ? `<a href="/v/${esc(pSlug)}" data-nav="/v/${esc(pSlug)}" class="vr-nav-link ${curPath === `/v/${pSlug}` ? 'active' : ''}">Pratinjau Etalase</a>` : ''}
+        `;
+      } else if (isRoleLocked && role === 'staff') {
+        linksEl.innerHTML = `
+          <a href="/staff" data-nav="/staff" class="vr-nav-link active">Meja Check-in &amp; Validasi QR (FR-09)</a>
+        `;
+      } else if (isRoleLocked && role === 'super_admin') {
+        linksEl.innerHTML = `
+          <button type="button" class="vr-nav-link ${STATE.superTab === 'overview' ? 'active' : ''}" data-wtab="super:overview" style="border:0;background:transparent;cursor:pointer">Mitra &amp; Template</button>
+          <button type="button" class="vr-nav-link ${STATE.superTab === 'finance' ? 'active' : ''}" data-wtab="super:finance" style="border:0;background:transparent;cursor:pointer">Keuangan &amp; Balik Modal</button>
+          <button type="button" class="vr-nav-link ${STATE.superTab === 'midtrans' ? 'active' : ''}" data-wtab="super:midtrans" style="border:0;background:transparent;cursor:pointer">Audit Midtrans</button>
+        `;
+      } else {
+        linksEl.innerHTML = `
+          <a href="/" data-nav="/" class="vr-nav-link ${curPath === '/' ? 'active' : ''}">Jelajah Villa</a>
+          <a href="/instay" data-nav="/instay" class="vr-nav-link ${curPath === '/instay' ? 'active' : ''}">Mode Menginap</a>
+          <a href="/partner-join" data-nav="/partner-join" class="vr-nav-link ${curPath === '/partner-join' ? 'active' : ''}">Untuk Pemilik Villa</a>
+          <a href="/demo" data-nav="/demo" class="vr-nav-link vr-apk-link ${curPath === '/demo' ? 'active' : ''}" id="nav-apk-link">Demo HP &amp; APK</a>
+        `;
+      }
+
+      linksEl.querySelectorAll('[data-wtab]').forEach((btn) => {
+        btn.onclick = () => {
+          const [scope, tab] = btn.getAttribute('data-wtab').split(':');
+          if (scope === 'admin') {
+            STATE.adminTab = tab;
+            if (window.location.pathname !== '/admin') navigate('/admin');
+            else { renderNav(); renderPartnerAdmin(); }
+          } else if (scope === 'super') {
+            STATE.superTab = tab;
+            if (window.location.pathname !== '/superadmin') navigate('/superadmin');
+            else { renderNav(); renderSuperAdmin(); }
+          }
+        };
+      });
+    }
+
     if (!actions) return;
     if (!STATE.user) {
       actions.innerHTML = `
@@ -211,9 +266,12 @@
         await api('POST', '/api/auth/logout');
         STATE.user = null;
         STATE.partner = null;
+        STATE.adminTab = 'overview';
+        STATE.staffTab = 'checkin';
+        STATE.superTab = 'overview';
         toast('Anda telah keluar dari sesi.');
         renderNav();
-        navigate('/');
+        navigate('/login');
       };
     }
     const badge = document.getElementById('footer-midtrans-badge');
@@ -869,8 +927,8 @@
     root.innerHTML = `
       <section class="vr-storefront-hero">
         <div class="vr-wrap">
-          <button type="button" class="vr-btn vr-btn-outline vr-btn-sm" data-nav="/" style="margin-bottom:16px">
-            Kembali ke Marketplace Villa Revolution
+          <button type="button" class="vr-btn vr-btn-outline vr-btn-sm" data-nav="${STATE.user?.role === 'partner_admin' ? '/admin' : '/'}" style="margin-bottom:16px">
+            ${STATE.user?.role === 'partner_admin' ? 'Kembali ke Dashboard Admin Mitra' : 'Kembali ke Marketplace Villa Revolution'}
           </button>
           <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
             <span class="vr-monogram" style="width:56px;height:56px;font-size:21px;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35)">${esc(partner.monogram)}</span>
@@ -2841,7 +2899,7 @@
     }
 
     root.querySelectorAll('[data-admtab]').forEach((b) => {
-      b.onclick = () => { STATE.adminTab = b.getAttribute('data-admtab'); renderPartnerAdmin(); };
+      b.onclick = () => { STATE.adminTab = b.getAttribute('data-admtab'); renderNav(); renderPartnerAdmin(); };
     });
 
     if (STATE.adminTab === 'villas') {
@@ -3353,7 +3411,7 @@
     }
 
     root.querySelectorAll('[data-satab]').forEach((b) => {
-      b.onclick = () => { STATE.superTab = b.getAttribute('data-satab'); renderSuperAdmin(); };
+      b.onclick = () => { STATE.superTab = b.getAttribute('data-satab'); renderNav(); renderSuperAdmin(); };
     });
     root.querySelectorAll('[data-sa-feat]').forEach((b) => {
       b.onclick = async () => {
@@ -3474,9 +3532,9 @@
           </div>
           <div>
             <strong style="display:block;font-size:13.5px;margin-bottom:4px">Pasang APK Asli di HP</strong>
-            <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Scan QR atau unduh langsung file rilis Kotlin (2,89 MB).</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Scan QR atau unduh langsung file rilis Kotlin v2.1 (2,91 MB).</div>
             <a class="vr-btn vr-btn-primary vr-btn-sm" href="/downloads/VillaRevolution.apk">
-              ${ic('download', 'white', 'ic-sm')} Unduh APK (2,89 MB)
+              ${ic('download', 'white', 'ic-sm')} Unduh APK v2.1 (2,91 MB)
             </a>
           </div>
         </div>
@@ -3686,12 +3744,32 @@
   async function route() {
     const p = window.location.pathname;
     try {
-      renderNav();
-      if (STATE.isAndroidClient && STATE.user && STATE.user.role !== 'guest') {
+      const isDemoPath = p === '/demo' || p === '/android';
+      if (isDemoPath && !STATE.isAndroidClient) {
+        renderNav();
+        return renderPhoneDemo();
+      }
+
+      if (STATE.user && STATE.user.role !== 'guest') {
+        const ownStorefront = STATE.user.role === 'partner_admin' && STATE.partner?.slug && p === `/v/${STATE.partner.slug}`;
+        if (ownStorefront && !STATE.isAndroidClient) {
+          renderNav();
+          return await renderPartnerStorefront(STATE.partner.slug);
+        }
+        const targetPortal = rolePortalPath(STATE.user.role);
+        if (p !== targetPortal) {
+          let nextUrl = targetPortal;
+          if (STATE.isAndroidClient) nextUrl += '?client=android';
+          else if (STATE.isEmbeddedWeb) nextUrl += '?embed=web';
+          window.history.replaceState({}, '', nextUrl);
+        }
+        renderNav();
         if (STATE.user.role === 'partner_admin') return await renderPartnerAdmin();
         if (STATE.user.role === 'staff') return await renderStaffPortal();
         if (STATE.user.role === 'super_admin') return await renderSuperAdmin();
       }
+
+      renderNav();
       if (p === '/' || p === '') { syncAndroidRoleShell('home'); return await renderMarketplace(); }
       if (p === '/demo' || p === '/android') return renderPhoneDemo();
       if (p.startsWith('/v/')) { syncAndroidRoleShell('home'); return await renderPartnerStorefront(decodeURIComponent(p.slice(3))); }

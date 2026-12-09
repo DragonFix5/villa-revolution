@@ -53,7 +53,8 @@ body.client-android {
 body.client-android .vr-nav,
 body.client-android .vr-footer,
 body.embed-web .vr-nav,
-body.embed-web .vr-footer { display: none; }
+body.embed-web .vr-footer,
+body.role-locked .vr-footer { display: none; }
 body.client-android .vr-main { padding-bottom: 18px; }
 body.embed-web .vr-main { padding-bottom: 24px; }
 
