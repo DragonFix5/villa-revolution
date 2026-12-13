@@ -11,3 +11,7 @@ captures/slides_preview/
 *.log
 .DS_Store
 Thumbs.db
+
+# Video promosi & bahan produksi video (terlalu besar untuk GitHub, >1 GB)
+video-studio/
+deliverables/*.mp4

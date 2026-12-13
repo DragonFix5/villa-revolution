@@ -1,0 +1,16 @@
+[Unit]
+Description=Villa Revolution Full-Stack API & Web Service
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/villa-revolution/backend
+Environment=VR_ENV_PATH=/srv/villa-revolution/.env
+ExecStart=/usr/bin/node /srv/villa-revolution/backend/src/server.mjs
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

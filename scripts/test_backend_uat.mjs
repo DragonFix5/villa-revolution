@@ -2,10 +2,11 @@
  * Automated End-to-End Backend API & UAT Test Suite for Villa Revolution.
  * Verifies FR-01 through FR-12, NFR-01, NFR-05, NFR-06, Midtrans SHA-512 webhook,
  * PNG QR generation (ZERO SVG), Partner Template Purchase -> Auto Marketplace Listing,
- * and saves auditable JSON results to C:\villa-revolution\docs\backend_uat_results.json.
+ * and saves auditable JSON results to docs/backend_uat_results.json (override: VR_UAT_OUT).
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const BASE = process.env.VR_TEST_BASE || 'http://127.0.0.1:4100';
 const results = [];
@@ -176,7 +177,7 @@ async function run() {
     all_passed: passedCount === results.length,
     cases: results,
   };
-  const outPath = path.resolve('C:\\villa-revolution\\docs\\backend_uat_results.json');
+  const outPath = path.resolve(process.env.VR_UAT_OUT || fileURLToPath(new URL('../docs/backend_uat_results.json', import.meta.url)));
   fs.writeFileSync(outPath, JSON.stringify(out, null, 2));
   console.log(`\nUAT SUMMARY: ${passedCount}/${results.length} PASSED -> ${outPath}`);
   process.exit(out.all_passed ? 0 : 1);

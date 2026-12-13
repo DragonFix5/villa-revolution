@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: Scan secret (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  backend:
+    name: Backend (audit + UAT 18 skenario)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependency
+        working-directory: backend
+        run: npm ci
+
+      - name: npm audit
+        working-directory: backend
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Cek sintaks
+        run: for f in backend/src/*.mjs scripts/test_backend_uat.mjs; do node --check "$f"; done
+
+      - name: Jalankan server (database sementara, Midtrans mode preview)
+        working-directory: backend
+        run: |
+          VR_DB_PATH="$RUNNER_TEMP/villa.db" PORT=4100 node src/server.mjs > "$RUNNER_TEMP/server.log" 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fs http://127.0.0.1:4100/api/health && exit 0
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/server.log"
+          exit 1
+
+      - name: UAT
+        run: |
+          VR_UAT_OUT="$RUNNER_TEMP/uat.json" node scripts/test_backend_uat.mjs | tee "$RUNNER_TEMP/uat.log"
+          grep -q "UAT SUMMARY: 18/18 PASSED" "$RUNNER_TEMP/uat.log"

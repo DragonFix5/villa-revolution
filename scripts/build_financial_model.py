@@ -18,7 +18,7 @@ import math
 import os
 from pathlib import Path
 
-ROOT = Path(r"C:\villa-revolution")
+ROOT = Path(__file__).resolve().parent.parent  # folder utama repo
 DOCS_DIR = ROOT / "docs"
 CHARTS_DIR = ROOT / "captures" / "charts"
 DELIV_DIR = ROOT / "deliverables"
